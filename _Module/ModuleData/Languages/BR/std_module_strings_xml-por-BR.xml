@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Ativar Receita de Arena" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Ativar a receita da tabela de classificação de torneios de arena para todos, Jogador e Senhores IA igualmente, sem distinção. Toda semana 12 (por padrão) heróis mais distintos receberão recompensas monetárias com base em suas classificações e número ajustado abaixo. [Padrão: verdadeiro]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Recompensa Base da Arena" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Recompensa base para membros do topo da tabela de classificação da arena. O primeiro lugar recebe 2x essa quantidade, o 10º lugar recebe 0.5x. [Padrão: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Recompensa base para membros do topo da tabela de classificação da arena. O primeiro lugar recebe 2x essa quantidade, o 12º lugar recebe 0.4x. [Padrão: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Contagem da Tabela de Classificação da Arena" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Número de membros da tabela de classificação da arena para recompensar (de 3 a 30). [Padrão: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Ativar Aumento de Denários das Cidades" /> <!--  -->

@@ -1,8 +1,8 @@
 <DummyRoot>
 
-    <EncyclopediaDivider MarginTop="30" Parameter.Title="@IncomeText" Parameter.ItemList="..\IncomeGrid"/>
+    <EncyclopediaDivider MarginTop="30" IsVisible="@IsIncomeVisible" Parameter.Title="@IncomeText" Parameter.ItemList="..\IncomeGrid"/>
 
-    <GridWidget Id="IncomeGrid" DataSource="{IncomeInfo}" WidthSizePolicy = "CoverChildren" HeightSizePolicy = "CoverChildren" DefaultCellWidth="300" DefaultCellHeight="30" HorizontalAlignment="Left" ColumnCount="2" MarginTop="10" MarginLeft="15">
+    <GridWidget Id="IncomeGrid" IsVisible="@IsIncomeVisible" DataSource="{IncomeInfo}" WidthSizePolicy = "CoverChildren" HeightSizePolicy = "CoverChildren" DefaultCellWidth="300" DefaultCellHeight="30" HorizontalAlignment="Left" ColumnCount="2" MarginTop="10" MarginLeft="15">
         <ItemTemplate>
 
             <ListPanel HeightSizePolicy ="CoverChildren" WidthSizePolicy="StretchToParent" MarginLeft="15" MarginTop="3">

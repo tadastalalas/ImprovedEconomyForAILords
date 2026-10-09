@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="啟用競技場收入" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="為所有人（玩家與AI領主）平等啟用競技場錦標賽排行榜收入，不作區別。每週（預設12名）依排名及下方調整值發放獎勵。 [預設: true]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="競技場基礎獎勵" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="排行榜頂端成員基礎獎勵。第一名獲得2倍，第10名獲得0.5倍。 [預設: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="排行榜頂端成員基礎獎勵。第一名獲得2倍，第12名獲得0.4倍。 [預設: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="競技場排行榜人數" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="發放獎勵的排行榜成員數（3至30）。 [預設: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="啟用城鎮第納爾增長" /> <!--  -->

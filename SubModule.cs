@@ -56,7 +56,8 @@ namespace ImprovedEconomyForAILords
 
     public class ImprovedEconomyForAILordsBehavior : CampaignBehaviorBase
     {
-        private static readonly MCMSettings settings = AttributeGlobalSettings<MCMSettings>.Instance ?? new MCMSettings();
+        private static readonly MCMSettings _fallback = new();
+        private static MCMSettings settings => AttributeGlobalSettings<MCMSettings>.Instance ?? _fallback;
 
         private const int PROSPERITY_DIVISOR = 5;
         private const int HEARTH_DIVISOR = 5;
@@ -91,6 +92,8 @@ namespace ImprovedEconomyForAILords
         private int fieflessRel100PlusClans = 0;
 
         private readonly Dictionary<Hero, (int TownSum, int CastleSum, int VillageSum, int TownPays, int CastlePays, int VillagePays)> _paymentAgg = new();
+        private readonly List<Hero> _fieflessMembers = new();
+        private readonly List<string> _emptyHeroKeys = new();
 
         private readonly Dictionary<string, HashSet<string>> _lordInvestmentTracker = new();
 
@@ -101,16 +104,17 @@ namespace ImprovedEconomyForAILords
 
         public override void RegisterEvents()
         {
-            CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, new Action(OnDailyTickEvent));
-            CampaignEvents.WeeklyTickEvent.AddNonSerializedListener(this, new Action(OnWeeklyTickEvent));
-            CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, new Action<CampaignGameStarter>(this.OnNewGameCreatedEvent));
-            CampaignEvents.OnClanDestroyedEvent.AddNonSerializedListener(this, new Action<Clan>(OnClanDestroyedEvent));
+            CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, OnDailyTickEvent);
+            CampaignEvents.WeeklyTickEvent.AddNonSerializedListener(this, OnWeeklyTickEvent);
+            CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, OnNewGameCreatedEvent);
         }
 
         private void OnDailyTickEvent()
         {
             if (!settings.EnableThisModification)
                 return;
+            
+            playerIncomeFromArenaLeaderboard = 0;
 
             if (!_hasValidatedInvestmentData)
             {
@@ -136,19 +140,9 @@ namespace ImprovedEconomyForAILords
             HandleArenaLeadersForAI();
         }
 
-        
-        private void OnMobilePartyDestroyed(MobileParty mobileParty, PartyBase destroyerParty)
-        {
-        }
-
-
         private void OnNewGameCreatedEvent(CampaignGameStarter starter)
         {
             _lordInvestmentTracker.Clear();
-        }
-
-        private void OnClanDestroyedEvent(Clan destroyedClan)
-        {
         }
 
         private void ProcessDenarsRevenueForAILords()
@@ -170,7 +164,6 @@ namespace ImprovedEconomyForAILords
             playerTotalIncomeFromTowns = 0;
             playerTotalIncomeFromCastles = 0;
             playerTotalIncomeFromVillages = 0;
-            playerIncomeFromArenaLeaderboard = 0;
 
             clanLeadersWithFiefsGotPaid = 0;
             clanMembersWithFiefsGotPaid = 0;
@@ -263,15 +256,18 @@ namespace ImprovedEconomyForAILords
                     $"[Relationship 100]: {fieflessRel100PlusClans} clan(s)", Colors.Green);
             }
 
-            foreach (var kvp in _paymentAgg
-                .Where(k => k.Key.IsClanLeader && k.Key.Clan != null && k.Key.Clan.Fiefs != null && k.Key.Clan.Fiefs.Count > 0)
-                .OrderByDescending(k => k.Value.TownSum + k.Value.CastleSum + k.Value.VillageSum)
-                .ThenBy(k => k.Key.Name.ToString()))
+            if (settings.LoggingEnabled)
             {
-                var hero = kvp.Key;
-                var (townSum, castleSum, villageSum, townCount, castleCount, villageCount) = kvp.Value;
-                int total = townSum + castleSum + villageSum;
-                LogMessage($"{hero.Name} earned {total} (Towns ({townCount}) - {townSum}, Castles ({castleCount}) - {castleSum}, Villages ({villageCount}) - {villageSum})");
+                foreach (var kvp in _paymentAgg
+                             .Where(k => k.Key.IsClanLeader && k.Key.Clan != null && k.Key.Clan.Fiefs != null && k.Key.Clan.Fiefs.Count > 0)
+                             .OrderByDescending(k => k.Value.TownSum + k.Value.CastleSum + k.Value.VillageSum)
+                             .ThenBy(k => k.Key.Name.ToString()))
+                {
+                    var hero = kvp.Key;
+                    var (townSum, castleSum, villageSum, townCount, castleCount, villageCount) = kvp.Value;
+                    int total = townSum + castleSum + villageSum;
+                    LogMessage($"{hero.Name} earned {total} (Towns ({townCount}) - {townSum}, Castles ({castleCount}) - {castleSum}, Villages ({villageCount}) - {villageSum})");
+                }
             }
             LogPlayerKingdomSummary();
         }
@@ -293,23 +289,21 @@ namespace ImprovedEconomyForAILords
 
             if (settings.AllClanMembersGetRevenue)
             {
-                var clanMembers = clan.Heroes
-                    .Where(hero => hero != clanLeader && !hero.IsPrisoner && !hero.IsWanderer && IsHeroAdult(hero))
-                    .ToList();
-
-                foreach (Hero clanMember in clanMembers)
+                MBReadOnlyList<Hero> heroes = clan.Heroes;
+                for (int i = 0; i < heroes.Count; i++)
                 {
+                    Hero clanMember = heroes[i];
+                    if (clanMember == clanLeader || !IsEligibleHero(clanMember))
+                        continue;
+
                     membersWithFiefs.Add(clanMember);
 
-                    foreach (var fief in clan.Fiefs)
+                    for (int f = 0; f < clan.Fiefs.Count; f++)
                     {
-                        if (fief != null)
-                        {
-                            bool isCastle = fief.IsCastle;
-
-                            ApplyFiefDenarsBonusForHero(clanMember, fief, isCastle, false, true);
-                            ApplyVillageDenarsBonusForHero(clanMember, fief, false, true);
-                        }
+                        Town fief = clan.Fiefs[f];
+                        if (fief == null) continue;
+                        ApplyFiefDenarsBonusForHero(clanMember, fief, fief.IsCastle, false, true);
+                        ApplyVillageDenarsBonusForHero(clanMember, fief, false, true);
                     }
                 }
             }
@@ -324,11 +318,12 @@ namespace ImprovedEconomyForAILords
             if (kingdomLeader.Clan == null || kingdomLeader.Clan.Fiefs.Count == 0)
                 return;
 
-            List<Hero> fieflessClanMembers = clan.Heroes
-                .Where(hero => !hero.IsPrisoner && !hero.IsWanderer && IsHeroAdult(hero))
-                .ToList();
+            _fieflessMembers.Clear();
+            MBReadOnlyList<Hero> heroes = clan.Heroes;
+            for (int i = 0; i < heroes.Count; i++)
+                if (IsEligibleHero(heroes[i])) _fieflessMembers.Add(heroes[i]);
 
-            if (fieflessClanMembers.Count == 0)
+            if (_fieflessMembers.Count == 0)
                 return;
 
             float relation = clan.Leader.GetRelation(kingdomLeader);
@@ -344,8 +339,9 @@ namespace ImprovedEconomyForAILords
 
                 bool isCastle = fief.IsCastle;
 
-                foreach (Hero fieflessClanMember in fieflessClanMembers)
+                for (int m = 0; m < _fieflessMembers.Count; m++)
                 {
+                    Hero fieflessClanMember = _fieflessMembers[m];
                     bool isClanLeader = fieflessClanMember == clan.Leader;
 
                     if (isClanLeader)
@@ -399,7 +395,7 @@ namespace ImprovedEconomyForAILords
 
         private void ApplyFiefDenarsBonusForHero(Hero hero, Town town, bool IsFiefACastle, bool IsClanLeader, bool HasFief, float fieflessMult = 1f)
         {
-            if (!settings.EnableAILordsTownsRevenue && !settings.EnableAILordsCastlesRevenue)
+            if (IsFiefACastle ? !settings.EnableAILordsCastlesRevenue : !settings.EnableAILordsTownsRevenue)
                 return;
 
             int basePayment = (int)((CalculateFiefDenarsPayment(town) * ConsiderLordsTradeSkill(hero, settings)));
@@ -618,10 +614,8 @@ namespace ImprovedEconomyForAILords
             return 0;
         }
 
-        private static bool IsHeroAdult(Hero hero)
-        {
-            return hero.Age >= Campaign.Current.Models.AgeModel.HeroComesOfAge;
-        }
+        private static bool IsHeroAdult(Hero hero) => hero.Age >= Campaign.Current.Models.AgeModel.HeroComesOfAge;
+        private static bool IsEligibleHero(Hero hero) => hero.IsAlive && !hero.IsPrisoner && !hero.IsWanderer && IsHeroAdult(hero);
 
         private bool IsHeroInPlayerKingdom(Hero hero)
         {
@@ -670,24 +664,47 @@ namespace ImprovedEconomyForAILords
 
         private void CleanupCompletedBuildingInvestments()
         {
-            foreach (Town town in Town.AllTowns.Concat(Town.AllCastles))
-            {
-                if (town?.OwnerClan?.Leader == null)
-                    continue;
+            CleanupInvestments(Town.AllTowns);
+            CleanupInvestments(Town.AllCastles);
+        }
 
-                if (town.BuildingsInProgress.IsEmpty())
-                {
-                    string heroId = town.OwnerClan.Leader.StringId;
-                    string settlementId = town.Settlement.StringId;
-                    ClearLordInvestment(heroId, settlementId);
-                }
+        private void CleanupInvestments(MBReadOnlyList<Town> towns)
+        {
+            for (int i = 0; i < towns.Count; i++)
+            {
+                Town town = towns[i];
+                if (town?.Settlement == null) continue;
+                // Keep only the current owner's entry, and only while construction is ongoing
+                string? keepHeroId = town.BuildingsInProgress.IsEmpty() ? null : town.OwnerClan?.Leader?.StringId;
+                ClearSettlementInvestments(town.Settlement.StringId, keepHeroId);
             }
+        }
+
+        private void ClearSettlementInvestments(string settlementId, string? keepHeroId)
+        {
+            _emptyHeroKeys.Clear();
+            foreach (KeyValuePair<string, HashSet<string>> kvp in _lordInvestmentTracker)
+            {
+                if (kvp.Key == keepHeroId) continue;
+                if (kvp.Value.Remove(settlementId) && kvp.Value.Count == 0)
+                    _emptyHeroKeys.Add(kvp.Key);
+            }
+            for (int i = 0; i < _emptyHeroKeys.Count; i++)
+                _lordInvestmentTracker.Remove(_emptyHeroKeys[i]);
         }
 
         private void HandleAIBuildingBoosts()
         {
-            foreach (Town town in Town.AllTowns.Concat(Town.AllCastles))
+            HandleAIBuildingBoosts(Town.AllTowns);
+            HandleAIBuildingBoosts(Town.AllCastles);
+        }
+
+        private void HandleAIBuildingBoosts(MBReadOnlyList<Town> towns)
+        {
+            for (int i = 0; i < towns.Count; i++)
             {
+                Town town = towns[i];
+
                 if (town?.OwnerClan?.Leader == null || town.OwnerClan.Leader == Hero.MainHero || town.OwnerClan.Leader.IsWanderer)
                     continue;
 
@@ -704,11 +721,7 @@ namespace ImprovedEconomyForAILords
                 if (HasLordInvestedInSettlement(heroId, settlementId))
                 {
                     if (settings.LoggingEnabled)
-                    {
-                        InformationManager.DisplayMessage(new InformationMessage(
-                            $"{aiLord.Name} has already invested in {town.Name} - skipping",
-                            Colors.Gray));
-                    }
+                        InformationManager.DisplayMessage(new InformationMessage($"{aiLord.Name} has already invested in {town.Name} - skipping", Colors.Gray));
                     continue;
                 }
 
@@ -723,11 +736,7 @@ namespace ImprovedEconomyForAILords
                 if (optimalInvestment <= 0)
                 {
                     if (settings.LoggingEnabled)
-                    {
-                        InformationManager.DisplayMessage(new InformationMessage(
-                            $"{aiLord.Name} cannot afford meaningful investment in {town.Name}",
-                            Colors.Green));
-                    }
+                        InformationManager.DisplayMessage(new InformationMessage($"{aiLord.Name} cannot afford meaningful investment in {town.Name}", Colors.Green));
                     continue;
                 }
 
@@ -740,11 +749,7 @@ namespace ImprovedEconomyForAILords
                 RecordLordInvestment(heroId, settlementId);
 
                 if (settings.LoggingEnabled)
-                {
-                    InformationManager.DisplayMessage(new InformationMessage(
-                        $"{aiLord.Name} invested {optimalInvestment} denars ({investmentPercent:F1}% of wealth) in {town.Name}",
-                        Colors.Green));
-                }
+                    InformationManager.DisplayMessage(new InformationMessage($"{aiLord.Name} invested {optimalInvestment} denars ({investmentPercent:F1}% of wealth) in {town.Name}", Colors.Green));
             }
         }
 

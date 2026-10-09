@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Arena-Einnahmen aktivieren" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Arena-Turnier-Leaderboard-Einnahmen für alle aktivieren, Spieler und KI-Lords gleichermaßen, ohne Unterscheidung. Jede Woche erhalten die 12 (standardmäßig) herausragendsten Helden monetäre Belohnungen basierend auf ihren Rankings und der unten angepassten Zahl. [Standard: wahr]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Arena-Grundbelohnung" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Grundbelohnung für die Top-Leaderboard-Mitglieder der Arena. Der Erste erhält das 2-fache, der Zehnte das 0.5-fache. [Standard: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Grundbelohnung für die Top-Leaderboard-Mitglieder der Arena. Der Erste erhält das 2-fache, der Zwölfte das 0.4-fache. [Standard: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Anzahl der Arena-Leaderboard" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Anzahl der zu belohnenden Arena-Leaderboard-Mitglieder (von 3 bis 30). [Standard: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Zunahme der Stadt-Denare aktivieren" /> <!--  -->

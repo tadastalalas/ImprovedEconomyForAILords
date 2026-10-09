@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Enable Arena Revenue" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Enable arena tournament leaderboard revenue for everyone, Player and AI Lords alike, without discrimination. Every week 12 (by default) most distinguished heroes will get monetary rewards based on their rankings and adjusted number below. [Default: true]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Arena Base Reward" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Base reward for arena top leaderboard members. First place gets 2x this amount, 10th place gets 0.5x. [Default: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Base reward for arena top leaderboard members. First place gets 2x this amount, 12th place gets 0.4x. [Default: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Arena Leaderboard Count" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Number of arena leaderboard members to reward (from 3 to 30). [Default: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Enable Towns Denars Increase" /> <!--  -->

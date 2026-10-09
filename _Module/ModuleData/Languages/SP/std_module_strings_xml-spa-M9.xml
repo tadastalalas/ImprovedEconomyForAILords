@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Habilitar Ingresos de Arena" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Habilitar ingresos de la tabla de clasificación del torneo de arena para todos, Jugador y Señores IA por igual, sin discriminación. Cada semana 12 (por defecto) héroes más distinguidos recibirán recompensas monetarias basadas en sus rankings y el número ajustado abajo. [Predeterminado: true]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Recompensa Base de Arena" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Recompensa base para miembros del top de tabla de arena. El primer lugar obtiene 2x esta cantidad, el décimo lugar obtiene 0.5x. [Predeterminado: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Recompensa base para miembros del top de tabla de arena. El primer lugar obtiene 2x esta cantidad, el duodécimo lugar obtiene 0.4x. [Predeterminado: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Cantidad de Tabla de Arena" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Número de miembros de tabla de arena a recompensar (de 3 a 30). [Predeterminado: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Habilitar Aumento de Denarios de Ciudades" /> <!--  -->
