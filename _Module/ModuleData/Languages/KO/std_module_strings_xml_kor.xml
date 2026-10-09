@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="아레나 수입 활성화" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="플레이어와 AI 영주 모두에게 차별 없이 아레나 토너먼트 리더보드 수입을 활성화합니다. 매주 12명(기본값)의 가장 뛰어난 영웅이 랭킹과 아래 조정 수에 기반하여 금전 보상을 받습니다. [기본값: true]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="아레나 기본 보상" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="아레나 탑 리더보드 멤버의 기본 보상. 1위는 2배, 10위는 0.5배. [기본값: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="아레나 탑 리더보드 멤버의 기본 보상. 1위는 2배, 12위는 0.4배. [기본값: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="아레나 리더보드 수" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="보상할 아레나 리더보드 멤버의 수 (3에서 30). [기본값: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="마을 데나 증가 활성화" /> <!--  -->

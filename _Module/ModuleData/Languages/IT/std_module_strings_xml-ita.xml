@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Abilita Entrate Arena" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Abilita le entrate della classifica del torneo d'arena per tutti, Giocatore e Signori IA allo stesso modo, senza discriminazioni. Ogni settimana i 12 eroi più distinti (per default) riceveranno ricompense monetarie basate sui loro ranking e il numero regolato sotto. [Predefinito: vero]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Ricompensa Base Arena" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Ricompensa base per membri top classifica arena. Primo posto ottiene 2x questo importo, decimo posto ottiene 0.5x. [Predefinito: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Ricompensa base per membri top classifica arena. Primo posto ottiene 2x questo importo, dodicesimo posto ottiene 0.4x. [Predefinito: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Conteggio Classifica Arena" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Numero di membri classifica arena da ricompensare (da 3 a 30). [Predefinito: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Abilita Aumento Denari Città" /> <!--  -->

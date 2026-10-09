@@ -18,17 +18,25 @@ namespace ImprovedEconomyForAILords
     public class EncyclopediaHeroPageVMMixin : BaseViewModelMixin<EncyclopediaHeroPageVM>
     {
         private readonly Hero? _hero;
+        private string _incomeText = "";
 
         public EncyclopediaHeroPageVMMixin(EncyclopediaHeroPageVM vm) : base(vm)
         {
             _hero = vm.Obj as Hero;
-
-            IncomeText = "";
             IncomeInfo = new MBBindingList<StringPairItemVM>();
         }
 
         [DataSourceProperty]
-        public string IncomeText { get; set; }
+        public string IncomeText
+        {
+            get => _incomeText;
+            set
+            {
+                if (value == _incomeText) return;
+                _incomeText = value;
+                OnPropertyChangedWithValue(value, nameof(IncomeText));
+            }
+        }
 
         [DataSourceProperty]
         public MBBindingList<StringPairItemVM> IncomeInfo { get; set; }
@@ -39,23 +47,19 @@ namespace ImprovedEconomyForAILords
             IncomeInfo.Clear();
 
             if (_hero is null || ViewModel is null)
-            {
                 return;
-            }
 
-            var behavior = Campaign.Current?.GetCampaignBehavior<ImprovedEconomyForAILordsBehavior>();
+            ImprovedEconomyForAILordsBehavior? behavior = Campaign.Current?.GetCampaignBehavior<ImprovedEconomyForAILordsBehavior>();
+            TextObject heroIncomeHeader = new("{=IEFAIL_Rk2wHb}Daily Hero Income:");
 
             if (behavior != null && behavior.HeroIncomeTotal.TryGetValue(_hero, out string heroIncome))
             {
-                var heroIncomeHeader = new TextObject("{=IEFAIL_Rk2wHb}Daily Hero Income:");
-                MBTextManager.SetTextVariable("heroIncome", heroIncome);
-                IncomeInfo.AddPair(heroIncomeHeader, new TextObject("{=IEFAIL_ys0YLH}{heroIncome} denars"));
+                TextObject value = new("{=IEFAIL_ys0YLH}{heroIncome} denars");
+                value.SetTextVariable("heroIncome", heroIncome);
+                IncomeInfo.AddPair(heroIncomeHeader, value);
             }
             else
-            {
-                var heroIncomeHeader = new TextObject("{=IEFAIL_Rk2wHb}Daily Hero Income:");
                 IncomeInfo.AddPair(heroIncomeHeader, new TextObject("{=IEFAIL_Xywr4F}0 denars"));
-            }
         }
     }
 }

@@ -95,7 +95,7 @@ namespace ImprovedEconomyForAILords
         [SettingPropertyGroup("{=IEFAIL_IijmV5}Arena Revenue Settings", GroupOrder = 4)]
         public bool EnableArenaRevenue { get; set; } = true;
 
-        [SettingPropertyInteger("{=IEFAIL_LWsF6y}Arena Base Reward", 100, 100000, Order = 2, RequireRestart = false, HintText = "{=IEFAIL_v7Fo3j}Base reward for arena top leaderboard members. First place gets 2x this amount, 10th place gets 0.5x. [Default: 12460]")]
+        [SettingPropertyInteger("{=IEFAIL_LWsF6y}Arena Base Reward", 100, 100000, Order = 2, RequireRestart = false, HintText = "{=IEFAIL_v7Fo3j}Base reward for arena top leaderboard members. First place gets 2x this amount, 12th place gets 0.4x. [Default: 12460]")]
         [SettingPropertyGroup("{=IEFAIL_IijmV5}Arena Revenue Settings", GroupOrder = 4)]
         public int ArenaBaseReward { get; set; } = 12460;
 

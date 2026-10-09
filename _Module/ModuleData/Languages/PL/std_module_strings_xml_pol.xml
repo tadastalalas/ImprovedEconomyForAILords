@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Włącz Dochód z Areny" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Włącz dochód z rankingu turnieju areny dla wszystkich, Gracza i Lordów AI bez rozróżnienia. Co tydzień 12 (domyślnie) najbardziej wyróżniających się bohaterów otrzyma nagrody pieniężne na podstawie ich rankingów i dostosowanej liczby poniżej. [Domyślnie: true]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Podstawowa Nagroda Areny" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Podstawowa nagroda dla członków top rankingu areny. Pierwsze miejsce otrzymuje 2x tej kwoty, 10. miejsce 0.5x. [Domyślnie: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Podstawowa nagroda dla członków top rankingu areny. Pierwsze miejsce otrzymuje 2x tej kwoty, 12. miejsce 0.4x. [Domyślnie: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Liczba Rankingu Areny" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Liczba członków rankingu areny do nagrodzenia (od 3 do 30). [Domyślnie: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Włącz Zwiększenie Denarów Miast" /> <!--  -->

@@ -22,13 +22,23 @@ namespace ImprovedEconomyForAILords
         public EncyclopediaClanPageVMMixin(EncyclopediaClanPageVM vm) : base(vm)
         {
             _clan = vm.Obj as Clan;
-
-            IncomeText = "";
             IncomeInfo = new MBBindingList<StringPairItemVM>();
         }
 
+        
+        private string _incomeText = "";
+
         [DataSourceProperty]
-        public string IncomeText { get; set; }
+        public string IncomeText
+        {
+            get => _incomeText;
+            set
+            {
+                if (value == _incomeText) return;
+                _incomeText = value;
+                OnPropertyChangedWithValue(value, nameof(IncomeText));
+            }
+        }
 
         [DataSourceProperty]
         public MBBindingList<StringPairItemVM> IncomeInfo { get; set; }
@@ -39,23 +49,19 @@ namespace ImprovedEconomyForAILords
             IncomeInfo.Clear();
 
             if (_clan is null || ViewModel is null)
-            {
                 return;
-            }
 
             var behavior = Campaign.Current?.GetCampaignBehavior<ImprovedEconomyForAILordsBehavior>();
 
+            TextObject clanIncomeHeader = new("{=IEFAIL_wTWtND}Daily Clan Income:");
             if (behavior != null && behavior.ClanIncomeTotal.TryGetValue(_clan, out string clanIncome))
             {
-                var clanIncomeHeader = new TextObject("{=IEFAIL_wTWtND}Daily Clan Income:");
-                MBTextManager.SetTextVariable("clanIncome", clanIncome);
-                IncomeInfo.AddPair(clanIncomeHeader, new TextObject("{=IEFAIL_8zEqGF}{clanIncome} denars"));
+                TextObject value = new("{=IEFAIL_8zEqGF}{clanIncome} denars");
+                value.SetTextVariable("clanIncome", clanIncome);
+                IncomeInfo.AddPair(clanIncomeHeader, value);
             }
             else
-            {
-                var clanIncomeHeader = new TextObject("{=IEFAIL_wTWtND}Daily Clan Income:");
                 IncomeInfo.AddPair(clanIncomeHeader, new TextObject("{=IEFAIL_Xywr4F}0 denars"));
-            }
         }
     }
 }

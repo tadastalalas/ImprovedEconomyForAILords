@@ -67,7 +67,7 @@
 		<string id="IEFAIL_h8Whk3" text="Arena Gelirini Etkinleştir" /> <!--  -->
 		<string id="IEFAIL_yWOIIP" text="Oyuncu ve YZ Lordları ayrımı yapılmaksızın herkes için arena turnuvası sıralaması gelirini etkinleştir. Her hafta varsayılan olarak en seçkin 12 kahraman, sıralamalarına ve aşağıdaki ayarlanan değere göre parasal ödül alır. [Varsayılan: açık]" /> <!--  -->
 		<string id="IEFAIL_LWsF6y" text="Arena Temel Ödülü" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Arena üst sıralama üyeleri için temel ödül. Birinci 2 katını, onuncu 0.5 katını alır. [Varsayılan: 12460]" /> <!--  -->
+		<string id="IEFAIL_v7Fo3j" text="Arena üst sıralama üyeleri için temel ödül. Birinci 2 katını, onikinci 0.4 katını alır. [Varsayılan: 12460]" /> <!--  -->
 		<string id="IEFAIL_AMlJaO" text="Arena Sıralaması Sayısı" /> <!--  -->
 		<string id="IEFAIL_ePuYiy" text="Ödüllendirilecek arena sıralaması üyelerinin sayısı (3 ile 30 arasında). [Varsayılan: 12]" /> <!--  -->
 		<string id="IEFAIL_V4JjrL" text="Şehir Dinar Artışını Etkinleştir" /> <!--  -->
