@@ -61,7 +61,7 @@ namespace ImprovedEconomyForAILords
 
         static void Postfix(Clan clan, ref ExplainedNumber goldChange, bool applyWithdrawals = false)
         {
-            if (!settings.EnableThisModification || clan.Leader == null || !clan.Leader.IsHumanPlayerCharacter)
+            if (!settings.EnableThisModification || clan?.Leader == null || !clan.Leader.IsHumanPlayerCharacter)
                 return;
             
             if (settings.EnablePlayerRevenue)

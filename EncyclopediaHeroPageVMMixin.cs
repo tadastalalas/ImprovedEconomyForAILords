@@ -59,7 +59,7 @@ namespace ImprovedEconomyForAILords
             IncomeText = new TextObject("{=IEFAIL_f8bJuu}Improved Economy Income").ToString();
             IncomeInfo.Clear();
 
-            IsIncomeVisible = _hero is not null && !_hero.IsNotable;
+            IsIncomeVisible = _hero is not null && !_hero.IsNotable && !_hero.IsWanderer && _hero.Clan is { IsBanditFaction: false };
             if (_hero is null || ViewModel is null || !IsIncomeVisible)
                 return;
 

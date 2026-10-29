@@ -97,7 +97,8 @@ namespace ImprovedEconomyForAILords
 
         private readonly Dictionary<string, HashSet<string>> _lordInvestmentTracker = new();
 
-        private bool _hasValidatedInvestmentData = false;
+        private bool _hasValidatedInvestmentData;
+        private bool _dryRun;
 
         public readonly Dictionary<Clan, string> ClanIncomeTotal = new();
         public readonly Dictionary<Hero, string> HeroIncomeTotal = new();
@@ -107,6 +108,7 @@ namespace ImprovedEconomyForAILords
             CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, OnDailyTickEvent);
             CampaignEvents.WeeklyTickEvent.AddNonSerializedListener(this, OnWeeklyTickEvent);
             CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, OnNewGameCreatedEvent);
+            CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
         }
 
         private void OnDailyTickEvent()
@@ -124,6 +126,12 @@ namespace ImprovedEconomyForAILords
 
             if (settings.EnableAILordsTownsRevenue || settings.EnableAILordsCastlesRevenue || settings.EnableAILordsVillagesRevenue)
                 ProcessDenarsRevenueForAILords();
+            else
+            {
+                ResetPlayerIncome();
+                ClanIncomeTotal.Clear();
+                HeroIncomeTotal.Clear();
+            }
 
             if (settings.EnableAILordsBuildingBoost)
             {
@@ -143,6 +151,31 @@ namespace ImprovedEconomyForAILords
         private void OnNewGameCreatedEvent(CampaignGameStarter starter)
         {
             _lordInvestmentTracker.Clear();
+        }
+        
+        private void OnSessionLaunched(CampaignGameStarter starter)
+        {
+            ResetPlayerIncome();
+            
+            if (!settings.EnableThisModification)
+                return;
+            if (!settings.EnableAILordsTownsRevenue && !settings.EnableAILordsCastlesRevenue && !settings.EnableAILordsVillagesRevenue)
+                return;
+
+            // Fill encyclopedia/tooltip caches without paying anyone
+            _dryRun = true;
+            try { ProcessDenarsRevenueForAILords(); }
+            finally { _dryRun = false; }
+        }
+        
+        private static void ResetPlayerIncome()
+        {
+            playerTotalIncomeFromAllSources = 0;
+            playerTotalIncomeFromKingdomLeader = 0;
+            playerTotalIncomeFromTowns = 0;
+            playerTotalIncomeFromCastles = 0;
+            playerTotalIncomeFromVillages = 0;
+            playerIncomeFromArenaLeaderboard = 0;
         }
 
         private void ProcessDenarsRevenueForAILords()
@@ -237,24 +270,23 @@ namespace ImprovedEconomyForAILords
 
             // Convert to string format and populate HeroIncomeTotal
             foreach (var kvp in heroIncomeTracker)
-            {
                 HeroIncomeTotal[kvp.Key] = kvp.Value.ToString();
-            }
+            
+            if (_dryRun)
+                return;
 
-            if (settings.AllClanMembersGetRevenue)
-            {
-                LogMessage($"Total clan leaders with fiefs: {leadersWithFiefs.Count}, total clan members with fiefs: {membersWithFiefs.Count}");
-                LogMessage($"Total clan leaders without fiefs: {leadersNoFiefs.Count}, total clan members without fiefs: {membersNoFiefs.Count}");
-                LogMessage($"Clan leaders with fiefs earned: {clanLeadersWithFiefsGotPaid}, their clan members: {clanMembersWithFiefsGotPaid}");
-                LogMessage($"Clan leaders without fiefs earned: {clanLeadersWithoutFiefsGotPaid}, their clan members: {clanMembersWithoutFiefsGotPaid}");
+            LogMessage($"Total clan leaders with fiefs: {leadersWithFiefs.Count}, total clan members with fiefs: {membersWithFiefs.Count}");
+            LogMessage($"Total clan leaders without fiefs: {leadersNoFiefs.Count}, total clan members without fiefs: {membersNoFiefs.Count}");
+            LogMessage($"Clan leaders with fiefs earned: {clanLeadersWithFiefsGotPaid}, their clan members: {clanMembersWithFiefsGotPaid}");
+            LogMessage($"Clan leaders without fiefs earned: {clanLeadersWithoutFiefsGotPaid}, their clan members: {clanMembersWithoutFiefsGotPaid}");
 
-                LogMessage($"Fiefless clans' leaders relationship with their kingdom lords:\n" +
-                    $"[Relationship -100..-30]: {fieflessRelNoPayClans} clan(s)      " +
-                    $"[Relationship -29..29]: {fieflessRelMinus29to29Clans} clan(s)\n" +
-                    $"[Relationship 30..59]: {fieflessRel30to59Clans} clan(s)      " +
-                    $"[Relationship 60..99]: {fieflessRel60to99Clans} clan(s)\n" +
-                    $"[Relationship 100]: {fieflessRel100PlusClans} clan(s)", Colors.Green);
-            }
+            LogMessage($"Fiefless clans' leaders relationship with their kingdom lords:\n" +
+                $"[Relationship -100..-30]: {fieflessRelNoPayClans} clan(s)      " +
+                $"[Relationship -29..29]: {fieflessRelMinus29to29Clans} clan(s)\n" +
+                $"[Relationship 30..59]: {fieflessRel30to59Clans} clan(s)      " +
+                $"[Relationship 60..99]: {fieflessRel60to99Clans} clan(s)\n" +
+                $"[Relationship 100]: {fieflessRel100PlusClans} clan(s)", Colors.Green);
+            
 
             if (settings.LoggingEnabled)
             {
@@ -453,7 +485,7 @@ namespace ImprovedEconomyForAILords
                 payment = (int)(payment * fieflessMult);
                 clanMembersWithoutFiefsGotPaid += payment;
             }
-            if (hero != Hero.MainHero)
+            if (!_dryRun && hero != Hero.MainHero)
             {
                 hero.ChangeHeroGold(payment);
             }
