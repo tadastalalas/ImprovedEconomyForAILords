@@ -21,12 +21,12 @@ namespace ImprovedEconomyForAILords
 
         private readonly UIExtender _extender = new UIExtender(ModuleId);
         private readonly Harmony _harmony = new Harmony(ModuleId);
+        private bool _patched;
 
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
 
-            _harmony.PatchAll();
             _extender.Register(typeof(SubModule).Assembly);
             _extender.Enable();
         }
@@ -34,6 +34,12 @@ namespace ImprovedEconomyForAILords
         protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
         {
             base.OnGameStart(game, gameStarterObject);
+            if (!_patched)
+            {
+                // Mono (Linux/Proton) runs the static constructor of a patched type; DefaultBuildingConstructionModel's needs GameTexts, which is not ready in OnSubModuleLoad.
+                _harmony.PatchAll();
+                _patched = true;
+            }
             if (Campaign.Current is Campaign campaign && campaign.GameMode == CampaignGameMode.Campaign)
             {
                 CampaignGameStarter campaignGameStarter = (CampaignGameStarter)gameStarterObject;

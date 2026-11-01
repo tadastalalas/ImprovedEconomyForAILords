@@ -1,4 +1,7 @@
-﻿IEFAIL v1.5.15 :
+﻿IEFAIL v1.5.16 :
+- Fixed a crash on startup on Linux (Proton/Mono): Harmony patches are now applied when the first game starts instead of when the module loads.
+
+IEFAIL v1.5.15 :
 - Fixed player income tooltip keeping stale values after loading another save or with all revenue toggles off.
 - Hid the Improved Economy encyclopedia section for wanderers, clanless heroes and bandit clan heroes (e.g. Bandit Militias leaders), since they never receive revenue.
 - Updated Traditional Chinese (CNt) and Simplified Chinese (CNs) translations (thanks to Cartoonist57).
