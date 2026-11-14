@@ -8,14 +8,11 @@
 		<string id="IEFAIL_BTTEQa" text="主要设定" />
 		<string id="IEFAIL_zVBpU2" text="同家族其他成员设定" />
 		<string id="IEFAIL_KPSPjv" text="无领地家族设定" />
-		<string id="IEFAIL_fyyCjf" text="商队设定" />
 		<string id="IEFAIL_IijmV5" text="竞技场收入设定" />
 		<string id="IEFAIL_udRISV" text="城镇设定" />
 		<string id="IEFAIL_RwvFU8" text="建筑加速设定" />
 		<string id="IEFAIL_cB54lB" text="玩家日志" />
 		<string id="IEFAIL_ADa3ys" text="技术设定" />
-		<string id="IEFAIL_MAgM85" text="" />
-		<string id="IEFAIL_Te5zBo" text="" />
 		<string id="IEFAIL_3IXOnv" text="启用此模组" />
 		<string id="IEFAIL_dn5p7T" text="启用此模组。[ 预设：启用 ]" />
 		<string id="IEFAIL_4owJ8r" text="启用玩家收入" />
@@ -52,18 +49,6 @@
 		<string id="IEFAIL_iV7jf9" text="当无领地家族的领袖与王国领袖的关系为 100 时，该无领地家族成员的收入百分比。[ 预设：0.20 ]" />
 		<string id="IEFAIL_VTwptk" text="家族领袖额外多得的比例" />
 		<string id="IEFAIL_pGAU00" text="在计算完上述关系百分比之后，额外加给无领地家族领袖的收入比例。依预设设定，无领地家族领袖的收入会比其家族其他成员多 50%。[ 预设：1.50 ]" />
-		<string id="IEFAIL_rgVmYA" text="启用 AI 领主商队" />
-		<string id="IEFAIL_8ol5a2" text="启用 AI 领主商队的生成与处理。[ 预设：停用 ]" />
-		<string id="IEFAIL_USwg4A" text="商队兵力数量" />
-		<string id="IEFAIL_kZKaW2" text="商队建立时拥有的兵力数量。[ 预设：30 ]" />
-		<string id="IEFAIL_DYTASs" text="商队第纳尔数量" />
-		<string id="IEFAIL_1Ek9CH" text="商队建立时拥有的第纳尔数量。[ 预设：8520 ]" />
-		<string id="IEFAIL_Kiyniz" text="启用 AI 领主的交易经验" />
-		<string id="IEFAIL_ZcELyJ" text="为拥有商队的 AI 领主启用交易技能经验。[ 预设：启用 ]" />
-		<string id="IEFAIL_NKMFnq" text="每支商队每日交易经验" />
-		<string id="IEFAIL_6wOF90" text="AI 领主每日从每支商队获得的基础交易经验。[ 预设：15 ]" />
-		<string id="IEFAIL_1Kn8ZV" text="交易经验考量专注点" />
-		<string id="IEFAIL_lUfWn9" text="启用后，商队带来的交易经验会受专注点与属性影响。[ 预设：停用 ]" />
 		<string id="IEFAIL_h8Whk3" text="启用竞技场收入" />
 		<string id="IEFAIL_yWOIIP" text="为所有人（玩家与 AI 领主一视同仁，不作区分）启用竞技场竞技大赛排行榜收入。每周，（预设）12 名最杰出的英雄会依排名与下方的调整值获得金钱奖励。[ 预设：启用 ]" />
 		<string id="IEFAIL_LWsF6y" text="竞技场基础奖励" />
@@ -81,8 +66,7 @@
 		<string id="IEFAIL_6UGGcL" text="启用玩家相关日志" />
 		<string id="IEFAIL_Ju7EwW" text="显示与玩家王国相关的日志。[ 预设：停用 ]" />
 		<string id="IEFAIL_BM0QvR" text="除错日志" />
-		<string id="IEFAIL_qAsIl8" text="除错日志。[ 预设：停用 ]" />
-		<string id="IEFAIL_bLQ6lK" text="" />
+		<string id="IEFAIL_qAsIl8" text="将除错信息写入模组 logs 文件夹中的日志文件（仅英文）。[ 预设：停用 ]" />
 		<string id="IEFAIL_ZZHU48" text="改善经济：王国领袖收入" />
 		<string id="IEFAIL_8AYbs7" text="改善经济：城镇收入" />
 		<string id="IEFAIL_Nfc05L" text="改善经济：城堡收入" />
@@ -94,13 +78,13 @@
 		<string id="IEFAIL_Xywr4F" text="0 第纳尔" />
 		<string id="IEFAIL_wTWtND" text="家族每日收入：" />
 		<string id="IEFAIL_8zEqGF" text="{clanIncome}第纳尔" />
-		<string id="IEFAIL_aIzs9E" text="" />
-		<string id="IEFAIL_AS7Ctk" text="" />
-		<string id="IEFAIL_iWr3Js" text="" />
-		<string id="IEFAIL_5lkR7w" text="" />
-		<string id="IEFAIL_CScxPo" text="" />
-		<string id="IEFAIL_54GlEW" text="" />
-		<string id="IEFAIL_looyP6" text="" />
-		<string id="IEFAIL_ku2cDq" text="" />
+		<string id="IEFAIL_AKgSmcQ" text="--- {KINGDOM}王国概况 ---" />
+		<string id="IEFAIL_UCrZzeq" text="{HERO}获得了{TOTAL}第纳尔（城镇：{TOWNS}，城堡：{CASTLES}，村庄：{VILLAGES}）" />
+		<string id="IEFAIL_9D8zn0y" text="王国各家族领主总收入：{AMOUNT}第纳尔" />
+		<string id="IEFAIL_0sIc3ch" text="每位领主平均收入：{AMOUNT}第纳尔" />
+		<string id="IEFAIL_XhHGJVK" text="收入最高的领主：{HERO}，{AMOUNT}第纳尔" />
+		<string id="IEFAIL_ZXRpgqQ" text="在{KINGDOM}中未找到有收入的领主" />
+		<string id="IEFAIL_k3LeoVt" text="--- {KINGDOM}竞技场冠军 ---" />
+		<string id="IEFAIL_bSo9xyd" text="第{RANK}名：{HERO} - {POINTS}分" />
 	</strings>
 </base>

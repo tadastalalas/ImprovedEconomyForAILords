@@ -4,103 +4,87 @@
 		<tag language="Türkçe" />
 	</tags>
 	<strings>
-		<string id="IEFAIL_WO2gdm" text="Yapay Zeka Lordları İçin Geliştirilmiş Ekonomi" /> <!--  -->
-		<string id="IEFAIL_BTTEQa" text="Ana Ayarlar" /> <!--  -->
-		<string id="IEFAIL_zVBpU2" text="Aynı Klanın Diğer Üyeleri Ayarları" /> <!--  -->
-		<string id="IEFAIL_KPSPjv" text="Toprak Sahibi Olmayan Diğer Klanlar Ayarları" /> <!--  -->
-		<string id="IEFAIL_fyyCjf" text="Kervan Ayarları" /> <!--  -->
-		<string id="IEFAIL_IijmV5" text="Arena Gelir Ayarları" /> <!--  -->
-		<string id="IEFAIL_udRISV" text="Şehir Ayarları" /> <!--  -->
-		<string id="IEFAIL_RwvFU8" text="Yapı Hızlandırma Ayarları" /> <!--  -->
-		<string id="IEFAIL_cB54lB" text="Oyuncu Günlüğü" /> <!--  -->
-		<string id="IEFAIL_ADa3ys" text="Teknik Ayarlar" /> <!--  -->
-		<string id="IEFAIL_MAgM85" text="" /> <!-- {=IEFAIL_MAgM85} -->
-		<string id="IEFAIL_Te5zBo" text="" /> <!-- {=IEFAIL_Te5zBo} -->
-		
-		<string id="IEFAIL_3IXOnv" text="Bu Modu Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_dn5p7T" text="Bu modu etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_4owJ8r" text="Oyuncu Gelirini Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_KWLmkq" text="Oyuncu lordları için geliri etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_gBadtv" text="Oyuncu Gelir Çarpanı" /> <!--  -->
-		<string id="IEFAIL_zOjwvh" text="Oyuncu klanı geliri için çarpan. Düşük değerler oyuncu gelirini azaltır. [Varsayılan: 0.30]" /> <!--  -->
-		<string id="IEFAIL_K3lo31" text="YZ Lordlarının Şehir Gelirini Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_uO5Akt" text="YZ lordları için şehir gelirini etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_qNOLon" text="Şehir Dinar Gelir Çarpanı" /> <!--  -->
-		<string id="IEFAIL_hxX9ri" text="Şehir refahı geliri için çarpan. Varsayılan 1.00 değerinde ayarlandığında, YZ Lordlarının geliri Nexus sayfasındaki açıklamayla eşleşir. [Varsayılan: 1.00]" /> <!--  -->
-		<string id="IEFAIL_5mR3zp" text="YZ Lordlarının Kale Gelirini Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_lACQz8" text="YZ lordları için kale gelirini etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_Be1Tts" text="Kale Dinar Gelir Çarpanı" /> <!--  -->
-		<string id="IEFAIL_xE4L22" text="Kale refahı geliri için çarpan. [Varsayılan: 1.00]" /> <!--  -->
-		<string id="IEFAIL_fBmPe5" text="YZ Lordlarının Köy Gelirini Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_8wrURV" text="YZ lordları için köy gelirini etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_FOjwIB" text="Köy Dinar Gelir Çarpanı" /> <!--  -->
-		<string id="IEFAIL_ydjRvC" text="Köy ocak geliri için çarpan. Varsayılan 1.00 değerinde ayarlandığında, YZ Lordlarının geliri Nexus sayfasındaki açıklamayla eşleşir. [Varsayılan: 1.00]" /> <!--  -->
-		<string id="IEFAIL_BoPM3k" text="Lordların Ticaret Becerisini Dikkate Al" /> <!--  -->
-		<string id="IEFAIL_OAoKcv" text="Gelir hesaplanırken lordların ticaret becerisini dikkate almak için etkinleştir. Örneğin 75 ticaret becerisi geliri %37 artırır. [Varsayılan: kapalı]" /> <!--  -->
-		<string id="IEFAIL_wwfNzO" text="Diğer Klan Üyeleri Gelir Alsın" /> <!--  -->
-		<string id="IEFAIL_T1H7z0" text="Bu seçenek etkinleştirildiğinde tüm diğer klan üyeleri (klan lideri dahil olmayan) gelir alır. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_8urE1P" text="Diğer Klan Üyeleri Gelir Yüzdesi" /> <!--  -->
-		<string id="IEFAIL_4703gl" text="Tüm diğer klan üyelerinin gelir yüzdesi. Varsayılan, klan liderinin aldığının %20'sidir. [Varsayılan: 0.20]" /> <!--  -->
-		<string id="IEFAIL_LCRAH6" text="Toprak Sahibi Olmayan Klanlar Gelir Payı Alsın" /> <!--  -->
-		<string id="IEFAIL_1AyhZy" text="Toprak sahibi olmayan diğer klanlar, krallık lideri ile topraksız klan lideri arasındaki ilişkiye göre gelir elde eder. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_c9l9FN" text="0 İlişki Gelir Yüzdesi" /> <!--  -->
-		<string id="IEFAIL_JoAUXL" text="Topraksız klan liderinin krallık lideriyle 0 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.05]" /> <!--  -->
-		<string id="IEFAIL_VUVXkB" text="30 İlişki Gelir Yüzdesi" /> <!--  -->
-		<string id="IEFAIL_6osLoj" text="Topraksız klan liderinin krallık lideriyle 30 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.10]" /> <!--  -->
-		<string id="IEFAIL_9yKPTN" text="60 İlişki Gelir Yüzdesi" /> <!--  -->
-		<string id="IEFAIL_q47Ow6" text="Topraksız klan liderinin krallık lideriyle 60 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.15]" /> <!--  -->
-		<string id="IEFAIL_WbnLkQ" text="100 İlişki Gelir Yüzdesi" /> <!--  -->
-		<string id="IEFAIL_iV7jf9" text="Topraksız klan liderinin krallık lideriyle 100 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.20]" /> <!--  -->
-		<string id="IEFAIL_VTwptk" text="Klan Liderinin Alacağı Ek Yüzde" /> <!--  -->
-		<string id="IEFAIL_pGAU00" text="Yukarıdaki ilişki yüzdeleri hesaplandıktan sonra eklenen topraksız klan lideri gelir yüzdesi. Varsayılan ayarda topraksız klan lideri diğer klan üyelerinden %50 daha fazla kazanır. [Varsayılan: 1.50]" /> <!--  -->
-		<string id="IEFAIL_rgVmYA" text="YZ Lordlarının Kervanlarını Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_8ol5a2" text="YZ lordlarının kervanlarını oluşturma/yönetmeyi etkinleştir. [Varsayılan: kapalı]" /> <!--  -->
-		<string id="IEFAIL_USwg4A" text="Kervan Asker Sayısı" /> <!--  -->
-		<string id="IEFAIL_kZKaW2" text="Oluşturulduğunda kervanların sahip olacağı asker sayısı. [Varsayılan: 30]" /> <!--  -->
-		<string id="IEFAIL_DYTASs" text="Kervan Dinar Miktarı" /> <!--  -->
-		<string id="IEFAIL_1Ek9CH" text="Oluşturulduğunda kervanların sahip olacağı dinar miktarı. [Varsayılan: 8520]" /> <!--  -->
-		<string id="IEFAIL_Kiyniz" text="YZ Lordlarının Ticaret Deneyimini Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_ZcELyJ" text="Kervanı olan YZ lordları için ticaret becerisi deneyimini etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_NKMFnq" text="Kervan Başına Günlük Ticaret XP" /> <!--  -->
-		<string id="IEFAIL_6wOF90" text="YZ lordlarının günlük olarak kervan başına aldığı temel ticaret deneyimi miktarı. [Varsayılan: 15]" /> <!--  -->
-		<string id="IEFAIL_1Kn8ZV" text="Ticaret XP İçin Odak Puanlarını Dikkate Al" /> <!--  -->
-		<string id="IEFAIL_h8Whk3" text="Arena Gelirini Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_yWOIIP" text="Oyuncu ve YZ Lordları ayrımı yapılmaksızın herkes için arena turnuvası sıralaması gelirini etkinleştir. Her hafta varsayılan olarak en seçkin 12 kahraman, sıralamalarına ve aşağıdaki ayarlanan değere göre parasal ödül alır. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_LWsF6y" text="Arena Temel Ödülü" /> <!--  -->
-		<string id="IEFAIL_v7Fo3j" text="Arena üst sıralama üyeleri için temel ödül. Birinci 2 katını, onikinci 0.4 katını alır. [Varsayılan: 12460]" /> <!--  -->
-		<string id="IEFAIL_AMlJaO" text="Arena Sıralaması Sayısı" /> <!--  -->
-		<string id="IEFAIL_ePuYiy" text="Ödüllendirilecek arena sıralaması üyelerinin sayısı (3 ile 30 arasında). [Varsayılan: 12]" /> <!--  -->
-		<string id="IEFAIL_V4JjrL" text="Şehir Dinar Artışını Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_uEtPPL" text="Şehir dinar artışını etkinleştir. Şehir dinarları köyün ocak seviyesine göre artırılır. Formül: Vanilya miktarı (1000 dinar) + ocak seviyesi (örneğin 243) = günlük 1243 köy dinarı. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_G84W1z" text="YZ Lordlarının Yapı Hızlandırmasını Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_odBTq0" text="YZ lordlarının yerleşimleri için otomatik yapı hızlandırmayı etkinleştir. [Varsayılan: açık]" /> <!--  -->
-		<string id="IEFAIL_KhxdZq" text="YZ Lordları Yapı Hızlandırma Çarpanı" /> <!--  -->
-		<string id="IEFAIL_EITu0G" text="YZ lordlarının yapı inşaat hızı için çarpan. Yüksek değerler daha hızlı yapı inşaatı anlamına gelir. [Varsayılan: 1.50]" /> <!--  -->
-		<string id="IEFAIL_rjeGzF" text="YZ Klan Lordunun Yapı Hızlandırması İçin Yatırım Yapacağı Yüzde" /> <!--  -->
-		<string id="IEFAIL_f775tL" text="YZ klan lordunun yapı hızlandırması için yatırım yapacağı altın yüzdesi (0.0 = hiç, 100.0 = tüm altın). [Varsayılan: 10.0]" /> <!--  -->
-		<string id="IEFAIL_6UGGcL" text="Oyuncuyla İlgili Günlüğü Etkinleştir" /> <!--  -->
-		<string id="IEFAIL_Ju7EwW" text="Oyuncunun krallığıyla ilgili günlükleri göster. [Varsayılan: kapalı]" /> <!--  -->
-		<string id="IEFAIL_BM0QvR" text="Hata Ayıklama Günlüğü" /> <!--  -->
-		<string id="IEFAIL_qAsIl8" text="Hata ayıklama için günlük kaydı. [Varsayılan: kapalı]" /> <!--  -->
-		<string id="IEFAIL_bLQ6lK" text="" /> <!-- {=IEFAIL_bLQ6lK} -->
-		<string id="IEFAIL_ZZHU48" text="Geliştirilmiş Ekonomi krallık liderinden gelir" /> <!--  -->
-		<string id="IEFAIL_8AYbs7" text="Geliştirilmiş Ekonomi şehirlerden gelir" /> <!--  -->
-		<string id="IEFAIL_Nfc05L" text="Geliştirilmiş Ekonomi kalelerden gelir" /> <!--  -->
-		<string id="IEFAIL_KYa6V7" text="Geliştirilmiş Ekonomi köylerden gelir" /> <!--  -->
-		<string id="IEFAIL_IK5Yhc" text="Geliştirilmiş Ekonomi arenadan gelir" /> <!--  -->
-		<string id="IEFAIL_f8bJuu" text="Geliştirilmiş Ekonomi Geliri" /> <!--  -->
-		<string id="IEFAIL_Rk2wHb" text="Günlük Kahraman Geliri:" /> <!--  -->
-		<string id="IEFAIL_ys0YLH" text="{heroIncome} dinar" /> <!--  -->
-		<string id="IEFAIL_Xywr4F" text="0 dinar" /> <!--  -->
-		<string id="IEFAIL_wTWtND" text="Günlük Klan Geliri:" /> <!--  -->
-		<string id="IEFAIL_8zEqGF" text="{clanIncome} dinar" /> <!--  -->
-		<string id="IEFAIL_aIzs9E" text="" /> <!-- {=IEFAIL_aIzs9E} -->
-		<string id="IEFAIL_AS7Ctk" text="" /> <!-- {=IEFAIL_AS7Ctk} -->
-		<string id="IEFAIL_iWr3Js" text="" /> <!-- {=IEFAIL_iWr3Js} -->
-		<string id="IEFAIL_5lkR7w" text="" /> <!-- {=IEFAIL_5lkR7w} -->
-		<string id="IEFAIL_CScxPo" text="" /> <!-- {=IEFAIL_CScxPo} -->
-		<string id="IEFAIL_54GlEW" text="" /> <!-- {=IEFAIL_54GlEW} -->
-		<string id="IEFAIL_looyP6" text="" /> <!-- {=IEFAIL_looyP6} -->
-		<string id="IEFAIL_ku2cDq" text="" /> <!-- {=IEFAIL_ku2cDq} -->
+		<string id="IEFAIL_WO2gdm" text="Yapay Zeka Lordları İçin Geliştirilmiş Ekonomi" />
+		<string id="IEFAIL_BTTEQa" text="Ana Ayarlar" />
+		<string id="IEFAIL_zVBpU2" text="Aynı Klanın Diğer Üyeleri Ayarları" />
+		<string id="IEFAIL_KPSPjv" text="Toprak Sahibi Olmayan Diğer Klanlar Ayarları" />
+		<string id="IEFAIL_IijmV5" text="Arena Gelir Ayarları" />
+		<string id="IEFAIL_udRISV" text="Şehir Ayarları" />
+		<string id="IEFAIL_RwvFU8" text="Yapı Hızlandırma Ayarları" />
+		<string id="IEFAIL_cB54lB" text="Oyuncu Günlüğü" />
+		<string id="IEFAIL_ADa3ys" text="Teknik Ayarlar" />
+		<string id="IEFAIL_3IXOnv" text="Bu Modu Etkinleştir" />
+		<string id="IEFAIL_dn5p7T" text="Bu modu etkinleştir. [Varsayılan: açık]" />
+		<string id="IEFAIL_4owJ8r" text="Oyuncu Gelirini Etkinleştir" />
+		<string id="IEFAIL_KWLmkq" text="Oyuncu lordları için geliri etkinleştir. [Varsayılan: açık]" />
+		<string id="IEFAIL_gBadtv" text="Oyuncu Gelir Çarpanı" />
+		<string id="IEFAIL_zOjwvh" text="Oyuncu klanı geliri için çarpan. Düşük değerler oyuncu gelirini azaltır. [Varsayılan: 0.30]" />
+		<string id="IEFAIL_K3lo31" text="YZ Lordlarının Şehir Gelirini Etkinleştir" />
+		<string id="IEFAIL_uO5Akt" text="YZ lordları için şehir gelirini etkinleştir. [Varsayılan: açık]" />
+		<string id="IEFAIL_qNOLon" text="Şehir Dinar Gelir Çarpanı" />
+		<string id="IEFAIL_hxX9ri" text="Şehir refahı geliri için çarpan. Varsayılan 1.00 değerinde ayarlandığında, YZ Lordlarının geliri Nexus sayfasındaki açıklamayla eşleşir. [Varsayılan: 1.00]" />
+		<string id="IEFAIL_5mR3zp" text="YZ Lordlarının Kale Gelirini Etkinleştir" />
+		<string id="IEFAIL_lACQz8" text="YZ lordları için kale gelirini etkinleştir. [Varsayılan: açık]" />
+		<string id="IEFAIL_Be1Tts" text="Kale Dinar Gelir Çarpanı" />
+		<string id="IEFAIL_xE4L22" text="Kale refahı geliri için çarpan. [Varsayılan: 1.00]" />
+		<string id="IEFAIL_fBmPe5" text="YZ Lordlarının Köy Gelirini Etkinleştir" />
+		<string id="IEFAIL_8wrURV" text="YZ lordları için köy gelirini etkinleştir. [Varsayılan: açık]" />
+		<string id="IEFAIL_FOjwIB" text="Köy Dinar Gelir Çarpanı" />
+		<string id="IEFAIL_ydjRvC" text="Köy ocak geliri için çarpan. Varsayılan 1.00 değerinde ayarlandığında, YZ Lordlarının geliri Nexus sayfasındaki açıklamayla eşleşir. [Varsayılan: 1.00]" />
+		<string id="IEFAIL_BoPM3k" text="Lordların Ticaret Becerisini Dikkate Al" />
+		<string id="IEFAIL_OAoKcv" text="Gelir hesaplanırken lordların ticaret becerisini dikkate almak için etkinleştir. Örneğin 75 ticaret becerisi geliri %37 artırır. [Varsayılan: kapalı]" />
+		<string id="IEFAIL_wwfNzO" text="Diğer Klan Üyeleri Gelir Alsın" />
+		<string id="IEFAIL_T1H7z0" text="Bu seçenek etkinleştirildiğinde tüm diğer klan üyeleri (klan lideri dahil olmayan) gelir alır. [Varsayılan: açık]" />
+		<string id="IEFAIL_8urE1P" text="Diğer Klan Üyeleri Gelir Yüzdesi" />
+		<string id="IEFAIL_4703gl" text="Tüm diğer klan üyelerinin gelir yüzdesi. Varsayılan, klan liderinin aldığının %20'sidir. [Varsayılan: 0.20]" />
+		<string id="IEFAIL_LCRAH6" text="Toprak Sahibi Olmayan Klanlar Gelir Payı Alsın" />
+		<string id="IEFAIL_1AyhZy" text="Toprak sahibi olmayan diğer klanlar, krallık lideri ile topraksız klan lideri arasındaki ilişkiye göre gelir elde eder. [Varsayılan: açık]" />
+		<string id="IEFAIL_c9l9FN" text="0 İlişki Gelir Yüzdesi" />
+		<string id="IEFAIL_JoAUXL" text="Topraksız klan liderinin krallık lideriyle 0 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.05]" />
+		<string id="IEFAIL_VUVXkB" text="30 İlişki Gelir Yüzdesi" />
+		<string id="IEFAIL_6osLoj" text="Topraksız klan liderinin krallık lideriyle 30 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.10]" />
+		<string id="IEFAIL_9yKPTN" text="60 İlişki Gelir Yüzdesi" />
+		<string id="IEFAIL_q47Ow6" text="Topraksız klan liderinin krallık lideriyle 60 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.15]" />
+		<string id="IEFAIL_WbnLkQ" text="100 İlişki Gelir Yüzdesi" />
+		<string id="IEFAIL_iV7jf9" text="Topraksız klan liderinin krallık lideriyle 100 ilişkisi olduğunda topraksız klan üyelerinin gelir yüzdesi. [Varsayılan: 0.20]" />
+		<string id="IEFAIL_VTwptk" text="Klan Liderinin Alacağı Ek Yüzde" />
+		<string id="IEFAIL_pGAU00" text="Yukarıdaki ilişki yüzdeleri hesaplandıktan sonra eklenen topraksız klan lideri gelir yüzdesi. Varsayılan ayarda topraksız klan lideri diğer klan üyelerinden %50 daha fazla kazanır. [Varsayılan: 1.50]" />
+		<string id="IEFAIL_h8Whk3" text="Arena Gelirini Etkinleştir" />
+		<string id="IEFAIL_yWOIIP" text="Oyuncu ve YZ Lordları ayrımı yapılmaksızın herkes için arena turnuvası sıralaması gelirini etkinleştir. Her hafta varsayılan olarak en seçkin 12 kahraman, sıralamalarına ve aşağıdaki ayarlanan değere göre parasal ödül alır. [Varsayılan: açık]" />
+		<string id="IEFAIL_LWsF6y" text="Arena Temel Ödülü" />
+		<string id="IEFAIL_v7Fo3j" text="Arena üst sıralama üyeleri için temel ödül. Birinci 2 katını, onikinci 0.4 katını alır. [Varsayılan: 12460]" />
+		<string id="IEFAIL_AMlJaO" text="Arena Sıralaması Sayısı" />
+		<string id="IEFAIL_ePuYiy" text="Ödüllendirilecek arena sıralaması üyelerinin sayısı (3 ile 30 arasında). [Varsayılan: 12]" />
+		<string id="IEFAIL_V4JjrL" text="Şehir Dinar Artışını Etkinleştir" />
+		<string id="IEFAIL_uEtPPL" text="Şehir dinar artışını etkinleştir. Şehir dinarları köyün ocak seviyesine göre artırılır. Formül: Vanilya miktarı (1000 dinar) + ocak seviyesi (örneğin 243) = günlük 1243 köy dinarı. [Varsayılan: açık]" />
+		<string id="IEFAIL_G84W1z" text="YZ Lordlarının Yapı Hızlandırmasını Etkinleştir" />
+		<string id="IEFAIL_odBTq0" text="YZ lordlarının yerleşimleri için otomatik yapı hızlandırmayı etkinleştir. [Varsayılan: açık]" />
+		<string id="IEFAIL_KhxdZq" text="YZ Lordları Yapı Hızlandırma Çarpanı" />
+		<string id="IEFAIL_EITu0G" text="YZ lordlarının yapı inşaat hızı için çarpan. Yüksek değerler daha hızlı yapı inşaatı anlamına gelir. [Varsayılan: 1.50]" />
+		<string id="IEFAIL_rjeGzF" text="YZ Klan Lordunun Yapı Hızlandırması İçin Yatırım Yapacağı Yüzde" />
+		<string id="IEFAIL_f775tL" text="YZ klan lordunun yapı hızlandırması için yatırım yapacağı altın yüzdesi (0.0 = hiç, 100.0 = tüm altın). [Varsayılan: 10.0]" />
+		<string id="IEFAIL_6UGGcL" text="Oyuncuyla İlgili Günlüğü Etkinleştir" />
+		<string id="IEFAIL_Ju7EwW" text="Oyuncunun krallığıyla ilgili günlükleri göster. [Varsayılan: kapalı]" />
+		<string id="IEFAIL_BM0QvR" text="Hata Ayıklama Günlüğü" />
+		<string id="IEFAIL_qAsIl8" text="Hata ayıklama ayrıntılarını modun logs klasöründeki bir günlük dosyasına yazar (yalnızca İngilizce). [Varsayılan: kapalı]" />
+		<string id="IEFAIL_ZZHU48" text="Geliştirilmiş Ekonomi krallık liderinden gelir" />
+		<string id="IEFAIL_8AYbs7" text="Geliştirilmiş Ekonomi şehirlerden gelir" />
+		<string id="IEFAIL_Nfc05L" text="Geliştirilmiş Ekonomi kalelerden gelir" />
+		<string id="IEFAIL_KYa6V7" text="Geliştirilmiş Ekonomi köylerden gelir" />
+		<string id="IEFAIL_IK5Yhc" text="Geliştirilmiş Ekonomi arenadan gelir" />
+		<string id="IEFAIL_f8bJuu" text="Geliştirilmiş Ekonomi Geliri" />
+		<string id="IEFAIL_Rk2wHb" text="Günlük Kahraman Geliri:" />
+		<string id="IEFAIL_ys0YLH" text="{heroIncome} dinar" />
+		<string id="IEFAIL_Xywr4F" text="0 dinar" />
+		<string id="IEFAIL_wTWtND" text="Günlük Klan Geliri:" />
+		<string id="IEFAIL_8zEqGF" text="{clanIncome} dinar" />
+		<string id="IEFAIL_AKgSmcQ" text="--- {KINGDOM} Krallığı Özeti ---" />
+		<string id="IEFAIL_UCrZzeq" text="{HERO} {TOTAL} dinar kazandı (Şehirler: {TOWNS}, Kaleler: {CASTLES}, Köyler: {VILLAGES})" />
+		<string id="IEFAIL_9D8zn0y" text="Krallık klan lordlarının toplam geliri: {AMOUNT} dinar" />
+		<string id="IEFAIL_0sIc3ch" text="Lord başına ortalama gelir: {AMOUNT} dinar" />
+		<string id="IEFAIL_XhHGJVK" text="En çok kazanan lord: {HERO}, {AMOUNT} dinar" />
+		<string id="IEFAIL_ZXRpgqQ" text="{KINGDOM} içinde geliri olan lord bulunamadı" />
+		<string id="IEFAIL_k3LeoVt" text="--- {KINGDOM} Arena Şampiyonları ---" />
+		<string id="IEFAIL_bSo9xyd" text="{RANK}. sıra: {HERO} - {POINTS} puan" />
 	</strings>
 </base>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModConfiguration>
+    <MainSettings>
+        <!-- Master switch for the whole mod. -->
+        <EnableThisModification>true</EnableThisModification>
+        <EnablePlayerRevenue>true</EnablePlayerRevenue>
+        <!-- 0.1 to 1.0 -->
+        <PlayerRevenueMultiplier>0.30</PlayerRevenueMultiplier>
+        <EnableAILordsTownsRevenue>true</EnableAILordsTownsRevenue>
+        <!-- 0.0 to 10.0 -->
+        <DenarsRevenueMultiplierFromTown>1.00</DenarsRevenueMultiplierFromTown>
+        <EnableAILordsCastlesRevenue>true</EnableAILordsCastlesRevenue>
+        <!-- 0.0 to 10.0 -->
+        <DenarsRevenueMultiplierFromCastle>1.00</DenarsRevenueMultiplierFromCastle>
+        <EnableAILordsVillagesRevenue>true</EnableAILordsVillagesRevenue>
+        <!-- 0.0 to 10.0 -->
+        <DenarsRevenueMultiplierFromVillage>1.00</DenarsRevenueMultiplierFromVillage>
+        <ConsiderLordsTradeSkill>false</ConsiderLordsTradeSkill>
+    </MainSettings>
+    <OtherClanMembersSettings>
+        <AllClanMembersGetRevenue>true</AllClanMembersGetRevenue>
+        <!-- 0.0 to 1.0 -->
+        <OtherSameClanMembersRevenueMultiplier>0.20</OtherSameClanMembersRevenueMultiplier>
+    </OtherClanMembersSettings>
+    <FieflessClansSettings>
+        <ClansWithNoFiefsGetsAShareOfRevenue>true</ClansWithNoFiefsGetsAShareOfRevenue>
+        <!-- 0.0 to 1.0 -->
+        <Relation0RevenueMultiplier>0.05</Relation0RevenueMultiplier>
+        <Relation30RevenueMultiplier>0.10</Relation30RevenueMultiplier>
+        <Relation60RevenueMultiplier>0.15</Relation60RevenueMultiplier>
+        <Relation100RevenueMultiplier>0.20</Relation100RevenueMultiplier>
+        <!-- 1.0 to 10.0 -->
+        <FieflessClanLeaderRevenueMultiplier>1.50</FieflessClanLeaderRevenueMultiplier>
+    </FieflessClansSettings>
+    <ArenaRevenueSettings>
+        <EnableArenaRevenue>true</EnableArenaRevenue>
+        <!-- 100 to 100000 -->
+        <ArenaBaseReward>12460</ArenaBaseReward>
+        <!-- 3 to 30 -->
+        <ArenaLeaderboardCount>12</ArenaLeaderboardCount>
+    </ArenaRevenueSettings>
+    <TownsSettings>
+        <EnableTownsDenarsIncrease>true</EnableTownsDenarsIncrease>
+    </TownsSettings>
+    <BuildingBoostSettings>
+        <EnableAILordsBuildingBoost>true</EnableAILordsBuildingBoost>
+        <!-- 1.0 to 10.0 -->
+        <AILordsBuildingBoostMultiplier>1.50</AILordsBuildingBoostMultiplier>
+        <!-- 0.0 to 100.0 (percent of the lord's gold) -->
+        <AILordsInvestmentPercentage>10.0</AILordsInvestmentPercentage>
+    </BuildingBoostSettings>
+    <PlayerLoggingSettings>
+        <EnablePlayerRelevantLogging>false</EnablePlayerRelevantLogging>
+    </PlayerLoggingSettings>
+    <TechnicalSettings>
+        <LoggingEnabled>false</LoggingEnabled>
+    </TechnicalSettings>
+</ModConfiguration>

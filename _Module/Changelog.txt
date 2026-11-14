@@ -1,0 +1,6 @@
+IEFAIL v1.5.7.0 :
+
+- Updated for game versions 1.5.7, 1.4.8 and 1.4.7 in one download. The mod picks the right files for your game by itself.
+- Mod Configuration Menu is no longer required, only optional. Without it, change the settings in Modules\ImprovedEconomyForAILords\ModConfiguration.xml.
+- "Logging For Debugging" now writes to a log file in Modules\ImprovedEconomyForAILords\logs instead of the screen.
+- Version numbers now follow the game version: 1.5.7.0 replaces 1.5.16.
