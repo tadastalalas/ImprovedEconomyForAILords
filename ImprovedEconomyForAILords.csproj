@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk;Bannerlord.BuildResourcesLite.Sdk/1.2.3.41">
 
   <PropertyGroup>
-    <Version>1.5.7.0</Version>
+    <Version>1.5.7.1</Version>
     <TargetFramework>netstandard2.0</TargetFramework>
     <ModuleId>$(MSBuildProjectName)</ModuleId>
     <ModuleName>Improved Economy for AI Lords</ModuleName>
@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="Bannerlord.ModuleLoader.Injector" Version="1.0.1.50" PrivateAssets="all" />
-    <PackageReference Include="Lib.Harmony" Version="2.4.3" IncludeAssets="compile" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" IncludeAssets="compile" />
     <PackageReference Include="Bannerlord.MCM" Version="5.13.1" IncludeAssets="compile" />
     <PackageReference Include="Bannerlord.UIExtenderEx" Version="3.0.3" IncludeAssets="compile" />
     <PackageReference Include="BUTR.Harmony.Analyzer" Version="1.0.1.50" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />

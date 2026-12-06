@@ -1,3 +1,7 @@
+IEFAIL v1.5.7.1 :
+
+- Better compatibility with other mods that change clan income: the Improved Economy lines in your daily income tooltip (and the gold itself) now work alongside them.
+
 IEFAIL v1.5.7.0 :
 
 - Updated for game versions 1.5.7, 1.4.8 and 1.4.7 in one download. The mod picks the right files for your game by itself.

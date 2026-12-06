@@ -12,7 +12,7 @@ namespace ImprovedEconomyForAILords.Behaviors;
 // IEFAIL-FEATURE: Clan leaders and members earn daily denars from town/castle prosperity and village hearth | gate: setting:EnableAILordsTownsRevenue, EnableAILordsCastlesRevenue, EnableAILordsVillagesRevenue
 public partial class ImprovedEconomyForAILordsBehavior
 {
-    // Read by DefaultClanFinanceModelPatch for the player's income tooltip.
+    // Read by IEFAILClanFinanceModel for the player's income tooltip.
     internal static int PlayerTotalIncomeFromAllSources;
     internal static int PlayerTotalIncomeFromKingdomLeader;
     internal static int PlayerTotalIncomeFromTowns;

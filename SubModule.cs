@@ -2,6 +2,8 @@
 using HarmonyLib;
 using ImprovedEconomyForAILords.Behaviors;
 using ImprovedEconomyForAILords.Core;
+using ImprovedEconomyForAILords.Diagnostics;
+using ImprovedEconomyForAILords.Models;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
@@ -37,6 +39,9 @@ namespace ImprovedEconomyForAILords
             ModSettings.Reload();
             CampaignGameStarter campaignGameStarter = (CampaignGameStarter)gameStarterObject;
             campaignGameStarter.AddBehavior(new ImprovedEconomyForAILordsBehavior());
+            IEFAILClanFinanceModel clanFinanceModel = new();
+            campaignGameStarter.AddModel(clanFinanceModel);
+            IefailLog.Debug($"IEFAILClanFinanceModel wraps {clanFinanceModel.BaseModelTypeName}");
         }
 
         public override void OnGameEnd(Game game)
