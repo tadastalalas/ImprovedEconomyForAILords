@@ -19,6 +19,7 @@ namespace ImprovedEconomyForAILords
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
+            McmBridge.Load();
 
             _extender.Register(typeof(SubModule).Assembly);
             _extender.Enable();

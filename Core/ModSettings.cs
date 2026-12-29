@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,79 +12,77 @@ namespace ImprovedEconomyForAILords.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
-    internal static bool EnableThisModification => _useMcm ? McmEnableThisModification() : _xml.MainSettings.EnableThisModification;
+    internal static bool EnableThisModification => _mcm != null ? _mcm.EnableThisModification() : _xml.MainSettings.EnableThisModification;
 
-    internal static bool EnablePlayerRevenue => _useMcm ? McmEnablePlayerRevenue() : _xml.MainSettings.EnablePlayerRevenue;
+    internal static bool EnablePlayerRevenue => _mcm != null ? _mcm.EnablePlayerRevenue() : _xml.MainSettings.EnablePlayerRevenue;
 
-    internal static float PlayerRevenueMultiplier => _useMcm ? McmPlayerRevenueMultiplier() : _xml.MainSettings.PlayerRevenueMultiplier;
+    internal static float PlayerRevenueMultiplier => _mcm != null ? _mcm.PlayerRevenueMultiplier() : _xml.MainSettings.PlayerRevenueMultiplier;
 
-    internal static bool EnableAILordsTownsRevenue => _useMcm ? McmEnableAILordsTownsRevenue() : _xml.MainSettings.EnableAILordsTownsRevenue;
+    internal static bool EnableAILordsTownsRevenue => _mcm != null ? _mcm.EnableAILordsTownsRevenue() : _xml.MainSettings.EnableAILordsTownsRevenue;
 
-    internal static float DenarsRevenueMultiplierFromTown => _useMcm ? McmDenarsRevenueMultiplierFromTown() : _xml.MainSettings.DenarsRevenueMultiplierFromTown;
+    internal static float DenarsRevenueMultiplierFromTown => _mcm != null ? _mcm.DenarsRevenueMultiplierFromTown() : _xml.MainSettings.DenarsRevenueMultiplierFromTown;
 
-    internal static bool EnableAILordsCastlesRevenue => _useMcm ? McmEnableAILordsCastlesRevenue() : _xml.MainSettings.EnableAILordsCastlesRevenue;
+    internal static bool EnableAILordsCastlesRevenue => _mcm != null ? _mcm.EnableAILordsCastlesRevenue() : _xml.MainSettings.EnableAILordsCastlesRevenue;
 
-    internal static float DenarsRevenueMultiplierFromCastle => _useMcm ? McmDenarsRevenueMultiplierFromCastle() : _xml.MainSettings.DenarsRevenueMultiplierFromCastle;
+    internal static float DenarsRevenueMultiplierFromCastle => _mcm != null ? _mcm.DenarsRevenueMultiplierFromCastle() : _xml.MainSettings.DenarsRevenueMultiplierFromCastle;
 
-    internal static bool EnableAILordsVillagesRevenue => _useMcm ? McmEnableAILordsVillagesRevenue() : _xml.MainSettings.EnableAILordsVillagesRevenue;
+    internal static bool EnableAILordsVillagesRevenue => _mcm != null ? _mcm.EnableAILordsVillagesRevenue() : _xml.MainSettings.EnableAILordsVillagesRevenue;
 
-    internal static float DenarsRevenueMultiplierFromVillage => _useMcm ? McmDenarsRevenueMultiplierFromVillage() : _xml.MainSettings.DenarsRevenueMultiplierFromVillage;
+    internal static float DenarsRevenueMultiplierFromVillage => _mcm != null ? _mcm.DenarsRevenueMultiplierFromVillage() : _xml.MainSettings.DenarsRevenueMultiplierFromVillage;
 
-    internal static bool ConsiderLordsTradeSkill => _useMcm ? McmConsiderLordsTradeSkill() : _xml.MainSettings.ConsiderLordsTradeSkill;
+    internal static bool ConsiderLordsTradeSkill => _mcm != null ? _mcm.ConsiderLordsTradeSkill() : _xml.MainSettings.ConsiderLordsTradeSkill;
 
-    internal static bool AllClanMembersGetRevenue => _useMcm ? McmAllClanMembersGetRevenue() : _xml.OtherClanMembersSettings.AllClanMembersGetRevenue;
+    internal static bool AllClanMembersGetRevenue => _mcm != null ? _mcm.AllClanMembersGetRevenue() : _xml.OtherClanMembersSettings.AllClanMembersGetRevenue;
 
-    internal static float OtherSameClanMembersRevenueMultiplier => _useMcm ? McmOtherSameClanMembersRevenueMultiplier() : _xml.OtherClanMembersSettings.OtherSameClanMembersRevenueMultiplier;
+    internal static float OtherSameClanMembersRevenueMultiplier => _mcm != null ? _mcm.OtherSameClanMembersRevenueMultiplier() : _xml.OtherClanMembersSettings.OtherSameClanMembersRevenueMultiplier;
 
-    internal static bool ClansWithNoFiefsGetsAShareOfRevenue => _useMcm ? McmClansWithNoFiefsGetsAShareOfRevenue() : _xml.FieflessClansSettings.ClansWithNoFiefsGetsAShareOfRevenue;
+    internal static bool ClansWithNoFiefsGetsAShareOfRevenue => _mcm != null ? _mcm.ClansWithNoFiefsGetsAShareOfRevenue() : _xml.FieflessClansSettings.ClansWithNoFiefsGetsAShareOfRevenue;
 
-    internal static float Relation0RevenueMultiplier => _useMcm ? McmRelation0RevenueMultiplier() : _xml.FieflessClansSettings.Relation0RevenueMultiplier;
+    internal static float Relation0RevenueMultiplier => _mcm != null ? _mcm.Relation0RevenueMultiplier() : _xml.FieflessClansSettings.Relation0RevenueMultiplier;
 
-    internal static float Relation30RevenueMultiplier => _useMcm ? McmRelation30RevenueMultiplier() : _xml.FieflessClansSettings.Relation30RevenueMultiplier;
+    internal static float Relation30RevenueMultiplier => _mcm != null ? _mcm.Relation30RevenueMultiplier() : _xml.FieflessClansSettings.Relation30RevenueMultiplier;
 
-    internal static float Relation60RevenueMultiplier => _useMcm ? McmRelation60RevenueMultiplier() : _xml.FieflessClansSettings.Relation60RevenueMultiplier;
+    internal static float Relation60RevenueMultiplier => _mcm != null ? _mcm.Relation60RevenueMultiplier() : _xml.FieflessClansSettings.Relation60RevenueMultiplier;
 
-    internal static float Relation100RevenueMultiplier => _useMcm ? McmRelation100RevenueMultiplier() : _xml.FieflessClansSettings.Relation100RevenueMultiplier;
+    internal static float Relation100RevenueMultiplier => _mcm != null ? _mcm.Relation100RevenueMultiplier() : _xml.FieflessClansSettings.Relation100RevenueMultiplier;
 
-    internal static float FieflessClanLeaderRevenueMultiplier => _useMcm ? McmFieflessClanLeaderRevenueMultiplier() : _xml.FieflessClansSettings.FieflessClanLeaderRevenueMultiplier;
+    internal static float FieflessClanLeaderRevenueMultiplier => _mcm != null ? _mcm.FieflessClanLeaderRevenueMultiplier() : _xml.FieflessClansSettings.FieflessClanLeaderRevenueMultiplier;
 
-    internal static bool EnableArenaRevenue => _useMcm ? McmEnableArenaRevenue() : _xml.ArenaRevenueSettings.EnableArenaRevenue;
+    internal static bool EnableArenaRevenue => _mcm != null ? _mcm.EnableArenaRevenue() : _xml.ArenaRevenueSettings.EnableArenaRevenue;
 
-    internal static int ArenaBaseReward => _useMcm ? McmArenaBaseReward() : _xml.ArenaRevenueSettings.ArenaBaseReward;
+    internal static int ArenaBaseReward => _mcm != null ? _mcm.ArenaBaseReward() : _xml.ArenaRevenueSettings.ArenaBaseReward;
 
-    internal static int ArenaLeaderboardCount => _useMcm ? McmArenaLeaderboardCount() : _xml.ArenaRevenueSettings.ArenaLeaderboardCount;
+    internal static int ArenaLeaderboardCount => _mcm != null ? _mcm.ArenaLeaderboardCount() : _xml.ArenaRevenueSettings.ArenaLeaderboardCount;
 
-    internal static bool EnableTownsDenarsIncrease => _useMcm ? McmEnableTownsDenarsIncrease() : _xml.TownsSettings.EnableTownsDenarsIncrease;
+    internal static bool EnableTownsDenarsIncrease => _mcm != null ? _mcm.EnableTownsDenarsIncrease() : _xml.TownsSettings.EnableTownsDenarsIncrease;
 
-    internal static bool EnableAILordsBuildingBoost => _useMcm ? McmEnableAILordsBuildingBoost() : _xml.BuildingBoostSettings.EnableAILordsBuildingBoost;
+    internal static bool EnableAILordsBuildingBoost => _mcm != null ? _mcm.EnableAILordsBuildingBoost() : _xml.BuildingBoostSettings.EnableAILordsBuildingBoost;
 
-    internal static float AILordsBuildingBoostMultiplier => _useMcm ? McmAILordsBuildingBoostMultiplier() : _xml.BuildingBoostSettings.AILordsBuildingBoostMultiplier;
+    internal static float AILordsBuildingBoostMultiplier => _mcm != null ? _mcm.AILordsBuildingBoostMultiplier() : _xml.BuildingBoostSettings.AILordsBuildingBoostMultiplier;
 
-    internal static float AILordsInvestmentPercentage => _useMcm ? McmAILordsInvestmentPercentage() : _xml.BuildingBoostSettings.AILordsInvestmentPercentage;
+    internal static float AILordsInvestmentPercentage => _mcm != null ? _mcm.AILordsInvestmentPercentage() : _xml.BuildingBoostSettings.AILordsInvestmentPercentage;
 
-    internal static bool EnablePlayerRelevantLogging => _useMcm ? McmEnablePlayerRelevantLogging() : _xml.PlayerLoggingSettings.EnablePlayerRelevantLogging;
+    internal static bool EnablePlayerRelevantLogging => _mcm != null ? _mcm.EnablePlayerRelevantLogging() : _xml.PlayerLoggingSettings.EnablePlayerRelevantLogging;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every campaign start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 return;
             }
 
@@ -95,103 +91,6 @@ internal static class ModSettings
 
         _xml = LoadFromFile();
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableThisModification() => MCMSettings.Instance?.EnableThisModification ?? ModConfiguration.EnableThisModificationDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnablePlayerRevenue() => MCMSettings.Instance?.EnablePlayerRevenue ?? ModConfiguration.EnablePlayerRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmPlayerRevenueMultiplier() => MCMSettings.Instance?.PlayerRevenueMultiplier ?? ModConfiguration.PlayerRevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableAILordsTownsRevenue() => MCMSettings.Instance?.EnableAILordsTownsRevenue ?? ModConfiguration.EnableAILordsTownsRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmDenarsRevenueMultiplierFromTown() => MCMSettings.Instance?.DenarsRevenueMultiplierFromTown ?? ModConfiguration.DenarsRevenueMultiplierFromTownDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableAILordsCastlesRevenue() => MCMSettings.Instance?.EnableAILordsCastlesRevenue ?? ModConfiguration.EnableAILordsCastlesRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmDenarsRevenueMultiplierFromCastle() => MCMSettings.Instance?.DenarsRevenueMultiplierFromCastle ?? ModConfiguration.DenarsRevenueMultiplierFromCastleDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableAILordsVillagesRevenue() => MCMSettings.Instance?.EnableAILordsVillagesRevenue ?? ModConfiguration.EnableAILordsVillagesRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmDenarsRevenueMultiplierFromVillage() => MCMSettings.Instance?.DenarsRevenueMultiplierFromVillage ?? ModConfiguration.DenarsRevenueMultiplierFromVillageDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmConsiderLordsTradeSkill() => MCMSettings.Instance?.ConsiderLordsTradeSkill ?? ModConfiguration.ConsiderLordsTradeSkillDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAllClanMembersGetRevenue() => MCMSettings.Instance?.AllClanMembersGetRevenue ?? ModConfiguration.AllClanMembersGetRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmOtherSameClanMembersRevenueMultiplier() => MCMSettings.Instance?.OtherSameClanMembersRevenueMultiplier ?? ModConfiguration.OtherSameClanMembersRevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmClansWithNoFiefsGetsAShareOfRevenue() => MCMSettings.Instance?.ClansWithNoFiefsGetsAShareOfRevenue ?? ModConfiguration.ClansWithNoFiefsGetsAShareOfRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmRelation0RevenueMultiplier() => MCMSettings.Instance?.Relation0RevenueMultiplier ?? ModConfiguration.Relation0RevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmRelation30RevenueMultiplier() => MCMSettings.Instance?.Relation30RevenueMultiplier ?? ModConfiguration.Relation30RevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmRelation60RevenueMultiplier() => MCMSettings.Instance?.Relation60RevenueMultiplier ?? ModConfiguration.Relation60RevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmRelation100RevenueMultiplier() => MCMSettings.Instance?.Relation100RevenueMultiplier ?? ModConfiguration.Relation100RevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmFieflessClanLeaderRevenueMultiplier() => MCMSettings.Instance?.FieflessClanLeaderRevenueMultiplier ?? ModConfiguration.FieflessClanLeaderRevenueMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableArenaRevenue() => MCMSettings.Instance?.EnableArenaRevenue ?? ModConfiguration.EnableArenaRevenueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmArenaBaseReward() => MCMSettings.Instance?.ArenaBaseReward ?? ModConfiguration.ArenaBaseRewardDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmArenaLeaderboardCount() => MCMSettings.Instance?.ArenaLeaderboardCount ?? ModConfiguration.ArenaLeaderboardCountDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableTownsDenarsIncrease() => MCMSettings.Instance?.EnableTownsDenarsIncrease ?? ModConfiguration.EnableTownsDenarsIncreaseDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableAILordsBuildingBoost() => MCMSettings.Instance?.EnableAILordsBuildingBoost ?? ModConfiguration.EnableAILordsBuildingBoostDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmAILordsBuildingBoostMultiplier() => MCMSettings.Instance?.AILordsBuildingBoostMultiplier ?? ModConfiguration.AILordsBuildingBoostMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmAILordsInvestmentPercentage() => MCMSettings.Instance?.AILordsInvestmentPercentage ?? ModConfiguration.AILordsInvestmentPercentageDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnablePlayerRelevantLogging() => MCMSettings.Instance?.EnablePlayerRelevantLogging ?? ModConfiguration.EnablePlayerRelevantLoggingDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     private static ModConfiguration LoadFromFile()
     {
