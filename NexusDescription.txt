@@ -1,108 +1,150 @@
 [center][size=4]Gives [color=#93c47d]AI lords[/color] new sources of [color=#93c47d]income[/color], so they can keep their armies, garrisons and buildings going.[/size]
 [size=3]Clan leaders and their members earn daily revenue from [color=#93c47d]towns[/color], [color=#93c47d]castles[/color] and [color=#93c47d]villages[/color]. The best [color=#93c47d]arena[/color] fighters earn weekly rewards. Lords [color=#93c47d]invest[/color] in their buildings.[/size]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/size][/color][/center]
+[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color][/center]
+
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+   In the unmodded game, an AI lord can run out of denars, above all in a long war.
+
+[color=#e06666]   A lord with an empty purse stops paying his soldiers, and their morale drops.[/color]
+[color=#ea9999]   A clan that serves a kingdom but owns no fief earns nothing from the land of that kingdom.[/color]
+[color=#e06666]   The best fighters of the arena leaderboard get no denars for their place.[/color]
+
+[color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
+
+   Lords now [color=#93c47d]earn denars from the land of their clan and their kingdom[/color] every day. The denars are new, so [color=#93c47d]no town, village or lord loses anything[/color] for it.
+
+[color=#ffff00][size=4]Quick answers[/size][/color]
+   This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and UIExtenderEx, and play.
+
+[color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] The defaults stay close to the unmodded game. The settings are only there if you want to change something.
+[color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
+[color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] It saves only a small list of which lords already invested in which settlement. To remove the mod, just disable it.
+[color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] It only adds income and does not replace any code of the game. With a mod that also [color=#e06666]gives lords more denars[/color], they get both, so lower the multipliers if they become too rich. If you see something strange with another mod, tell me.
+[color=#6fa8dc]   Do I earn more, too? [/color][color=#93c47d]Yes, a little.[/color] Your clan gets the same revenue, reduced to 30%. You can change that or turn it off.
+
+[color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
+[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
-[color=#ffd966]Plug and play. The defaults give vanilla-like gameplay, so you do not need to change anything.[/color]
-[color=#93c47d]Clan leaders earn denars every day from each town and castle: prosperity / 5. Example: 2246 / 5 = 449 denars a day.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Clan leaders earn denars every day from each village: hearth / 5. Example: 364 / 5 = 72 denars a day.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Town, castle and village revenue each have their own multiplier, 0.00 to 10.00, default 1.00.[/color]
-[color=#ffd966]A town under siege gives no revenue. A village that is raided or being raided gives no revenue.[/color]
-[color=#93c47d]The lord's Trade skill can raise the revenue: revenue * (1 + Trade / 200). Example: Trade 75 gives 37% more.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Other members of a clan with fiefs get a share of the leader's revenue, 20% by default.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Clans without fiefs get a share of their kingdom leader's fief revenue, based on their leader's relation with the kingdom leader.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Relation -100 to -30 gives 0%, -29 to 29 gives 5%, 30 to 59 gives 10%, 60 to 99 gives 15%, 100 gives 20%. The fiefless clan leader gets 50% more than his members.[/color]
-[color=#93c47d]Your own clan gets this revenue too, reduced to 30% by default to keep it balanced.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Your daily income tooltip (Clan screen) shows it split by Towns, Castles, Villages, Kingdom Leader and Arena.[/color]
-[color=#93c47d]The Encyclopedia hero and clan pages show the "Improved Economy Income" of every lord and clan.[/color]
-[color=#ffd966]Every week the top 12 heroes of the arena leaderboard earn a reward based on 12460 denars. A hero in prison gets nothing that week.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Arena rewards by rank: 1 - x2, 2 - x1.5, 3 - x1.25, 4 - x1, 5 - x0.85, 6 - x0.75, 7 - x0.7, 8 - x0.65, 9 - x0.6, 10 - x0.55, 11 - x0.5, 12 - x0.4, 13-18 - x0.3, 19-24 - x0.2, 25-30 - x0.1.[/color]
-[color=#ffd966]AI clan leaders invest part of their gold (10% by default) to speed up a new building in their towns and castles.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]AI towns and castles build faster, x1.5 by default.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Villages get a little more denars every day, equal to their hearth.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Optional on-screen summary of your kingdom's lord income and arena champions.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Works with or without Mod Configuration Menu.[/color]
-[color=#93c47d]Translations for 12 languages.[/color]
+[color=#6fa8dc][size=3]Revenue from towns and castles[/size][/color]
+[color=#ffd966]   Clan leaders earn denars every day from each town and castle: prosperity / 5. Example: 2246 / 5 = 449 denars a day.[/color]
+[color=#93c47d]   A town or castle under siege gives no revenue.[/color]
+
+[color=#6fa8dc][size=3]Revenue from villages[/size][/color]
+[color=#ffd966]   Clan leaders earn denars every day from each village: hearth / 5. Example: 364 / 5 = 72 denars a day.[/color]
+[color=#93c47d]   A village that is raided or being raided gives no revenue.[/color]
+
+[color=#6fa8dc][size=3]A share for the clan[/size][/color]
+[color=#ffd966]   Other members of a clan with fiefs get a share of the leader's revenue, 20% each by default.[/color]
+
+[color=#6fa8dc][size=3]Clans without fiefs[/size][/color]
+[color=#ffd966]   They get a share of their kingdom leader's fief revenue. It depends on the relation between the two leaders.[/color]
+[color=#93c47d]   Relation -100 to -30 gives 0%, -29 to 29 gives 5%, 30 to 59 gives 10%, 60 to 99 gives 15%, 100 gives 20%.[/color]
+[color=#ffd966]   The leader of a clan without fiefs gets 50% more than his members.[/color]
+
+[color=#6fa8dc][size=3]Trade skill[/size][/color]
+[color=#ffd966]   The lord's Trade skill can raise the revenue: revenue * (1 + Trade / 200). Example: Trade 75 gives 37% more. This is off by default.[/color]
+
+[color=#6fa8dc][size=3]Your own clan[/size][/color]
+[color=#f6b26b]   Your clan gets this revenue too, reduced to 30% by default to keep it balanced.[/color]
+[color=#f6b26b]   Your daily income tooltip (Clan screen) shows it split by Towns, Castles, Villages, Kingdom Leader and Arena.[/color]
+
+[color=#6fa8dc][size=3]Arena rewards[/size][/color]
+[color=#ffd966]   Every week the top 12 heroes of the arena leaderboard earn a reward based on 12460 denars. A hero in prison gets nothing that week.[/color]
+[color=#93c47d]   Rewards by rank: 1 - x2, 2 - x1.5, 3 - x1.25, 4 - x1, 5 - x0.85, 6 - x0.75, 7 - x0.7, 8 - x0.65, 9 - x0.6, 10 - x0.55, 11 - x0.5, 12 - x0.4, 13-18 - x0.3, 19-24 - x0.2, 25-30 - x0.1.[/color]
+
+[color=#6fa8dc][size=3]Buildings of AI lords[/size][/color]
+[color=#ffd966]   AI clan leaders invest part of their gold, at most 10% by default, to speed up a building in their towns and castles.[/color]
+[color=#93c47d]   Such an investment works 1.5 times as strongly for them by default.[/color]
+
+[color=#6fa8dc][size=3]Richer villages[/size][/color]
+[color=#ffd966]   Villages get a little more denars every day, equal to their hearth.[/color]
+
+[color=#6fa8dc][size=3]See who earns what[/size][/color]
+[color=#ffd966]   The Encyclopedia pages of heroes and clans show their "Improved Economy Income".[/color]
+[color=#93c47d]   An on-screen summary can show the income of your kingdom's lords and its arena champions. This is off by default.[/color]
 
 [center][color=#6fa8dc][size=4]Additional languages included (no extra file needed)[/size][/color]
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe
-简体中文 and 繁體中文 by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url], the others using copilot ai translation.
+简体中文 and 繁體中文 by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url], the others using AI translation.
 Want to translate or fix a translation? [color=#93c47d]You have the permission[/color].[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
 [color=#6fa8dc]Main Settings[/color]
-[color=#ffd966]Enable This Modification[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Enable Player Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Player Revenue Multiplier[/color] - 0.10 to 1.00, default [color=#93c47d]0.30[/color]
-[color=#ffd966]Enable AI Lords' Towns Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Town Denar Revenue Multiplier[/color] - 0.00 to 10.00, default [color=#93c47d]1.00[/color]
-[color=#ffd966]Enable AI Lords' Castles Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Castle Denar Revenue Multiplier[/color] - 0.00 to 10.00, default [color=#93c47d]1.00[/color]
-[color=#ffd966]Enable AI Lords' Villages Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Village Denar Revenue Multiplier[/color] - 0.00 to 10.00, default [color=#93c47d]1.00[/color]
-[color=#ffd966]Consider Lords' Trade Skill[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Enable This Modification[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Enable Player Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Player Revenue Multiplier[/color] - 0.10 to 1.00, default [color=#93c47d]0.30[/color]
+[color=#ffd966]   Enable AI Lords' Towns Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Town Denar Revenue Multiplier[/color] - 0.00 to 10.00, default [color=#93c47d]1.00[/color]
+[color=#ffd966]   Enable AI Lords' Castles Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Castle Denar Revenue Multiplier[/color] - 0.00 to 10.00, default [color=#93c47d]1.00[/color]
+[color=#ffd966]   Enable AI Lords' Villages Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Village Denar Revenue Multiplier[/color] - 0.00 to 10.00, default [color=#93c47d]1.00[/color]
+[color=#ffd966]   Consider Lords' Trade Skill[/color] - default [color=#e06666]off[/color]
 [color=#6fa8dc]Other Members Of The Same Clan Settings[/color]
-[color=#ffd966]Other Clan Members Get Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Other Clan Members Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.20[/color]
+[color=#ffd966]   Other Clan Members Get Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Other Clan Members Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.20[/color]
 [color=#6fa8dc]Other Clans With No Fiefs Settings[/color]
-[color=#ffd966]Clans With No Fiefs Gets A Share Of Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]0 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.05[/color]
-[color=#ffd966]30 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.10[/color]
-[color=#ffd966]60 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.15[/color]
-[color=#ffd966]100 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.20[/color]
-[color=#ffd966]How Much More Percentage Clan Leader Will Get[/color] - 1.00 to 10.00, default [color=#93c47d]1.50[/color]
+[color=#ffd966]   Clans With No Fiefs Gets A Share Of Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   0 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.05[/color]
+[color=#ffd966]   30 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.10[/color]
+[color=#ffd966]   60 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.15[/color]
+[color=#ffd966]   100 Relation Revenue Percentage[/color] - 0.00 to 1.00, default [color=#93c47d]0.20[/color]
+[color=#ffd966]   How Much More Percentage Clan Leader Will Get[/color] - 1.00 to 10.00, default [color=#93c47d]1.50[/color]
 [color=#6fa8dc]Arena Revenue Settings[/color]
-[color=#ffd966]Enable Arena Revenue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Arena Base Reward[/color] - 100 to 100000, default [color=#93c47d]12460[/color]
-[color=#ffd966]Arena Leaderboard Count[/color] - 3 to 30, default [color=#93c47d]12[/color]
+[color=#ffd966]   Enable Arena Revenue[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Arena Base Reward[/color] - 100 to 100000, default [color=#93c47d]12460[/color]
+[color=#ffd966]   Arena Leaderboard Count[/color] - 3 to 30, default [color=#93c47d]12[/color]
 [color=#6fa8dc]Towns Settings[/color]
-[color=#ffd966]Enable Towns Denars Increase[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Enable Towns Denars Increase[/color] - default [color=#6aa84f]on[/color] (the extra denars for villages)
 [color=#6fa8dc]Building Boost Settings[/color]
-[color=#ffd966]Enable AI Lords' Building Boost[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]AI Lords Building Boost Multiplier[/color] - 1.00 to 10.00, default [color=#93c47d]1.50[/color]
-[color=#ffd966]Denars In Percent AI Clan Lord Will Invest For Buildings Boost[/color] - 0.0 to 100.0, default [color=#93c47d]10.0[/color]
+[color=#ffd966]   Enable AI Lords' Building Boost[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   AI Lords Building Boost Multiplier[/color] - 1.00 to 10.00, default [color=#93c47d]1.50[/color]
+[color=#ffd966]   Denars In Percent AI Clan Lord Will Invest For Buildings Boost[/color] - 0.0 to 100.0, default [color=#93c47d]10.0[/color]
 [color=#6fa8dc]Player Logging[/color]
-[color=#ffd966]Enable Player-Relevant Logging[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Enable Player-Relevant Logging[/color] - default [color=#e06666]off[/color] (the on-screen summary)
 [color=#6fa8dc]Technical Settings[/color]
-[color=#ffd966]Logging For Debugging[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Logging For Debugging[/color] - default [color=#e06666]off[/color]
 
-[color=#6fa8dc]With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
-[color=#6fa8dc]Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]ImprovedEconomyForAILords[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+[color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
+[color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]ImprovedEconomyForAILords[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color], [color=#93c47d]1.4.7[/color] in the same download. The mod picks the right files for your game by itself.
+[color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files".
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
-Can be added [color=#93c47d]anytime[/color]. To remove it, just disable it: the only saved data is a small list of which AI lords already invested in which settlement.
-Three small Harmony patches (extra village denars, faster AI building, income lines in your clan income tooltip); everything else uses campaign events.
-Should work with most other mods, because it only adds income and never replaces vanilla code. If something seems incompatible, turn that feature off in the settings.
-Mods that make lords spend more denars than usual (the ones I know):
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/688]Improved Garrisons[/url] - if you set 'NPC Settings' to fill garrisons to the maximum and turn on world recruitment and garrison training, wages and costs are very high (unless you tweak the 'Cheats' tab).
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8299]Lord's Gear[/url] - if you set Gold Spending Percentage very high (until they buy the best gear, then spending stops).
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/12366]NoblesBuyStuff - Smart NPC Equipment Upgrades[/url] - works much like [color=#ffd966]Lord's Gear[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3384]True Army Costs[/url] - if you set Salary Multiplier higher than 1.00, they spend more than in vanilla.
+   Can be added [color=#93c47d]anytime[/color]. To remove it, just disable it: the only saved data is a small list of which AI lords already invested in which settlement.
+   Two small Harmony patches (extra village denars, stronger building investments). Everything else uses campaign events and the game's own way to add income.
+   Works together with other mods that change clan income.
+   If something seems incompatible, turn that feature off in the settings.
+   Mods that make lords spend more denars than usual (the ones I know):
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/688]Improved Garrisons[/url] - if you set 'NPC Settings' to fill garrisons to the maximum and turn on world recruitment and garrison training, wages and costs are very high (unless you tweak the 'Cheats' tab).
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8299]Lord's Gear[/url] - if you set Gold Spending Percentage very high (until they buy the best gear, then spending stops).
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/12366]NoblesBuyStuff - Smart NPC Equipment Upgrades[/url] - works much like [color=#ffd966]Lord's Gear[/color].
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3384]True Army Costs[/url] - if you set Salary Multiplier higher than 1.00, they spend more than in the unmodded game.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url] - [color=#e06666]required[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url]
+[color=#6aa84f]   Optional: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], for changing the settings in game.
 
 [color=#ffff00][size=4]Installation[/size][/color]
-Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
-Advisable to use [color=#ffd966]7zip[/color] to extract archive.
-Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
-Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it.
+   Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+   Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+   Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it.
 
 [color=#ffff00][size=4]Found a problem?[/size][/color]
-Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
-Turn on [color=#ffd966]Logging For Debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]ImprovedEconomyForAILords[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+   Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+   Turn on [color=#ffd966]Logging For Debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]ImprovedEconomyForAILords[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
 
 [color=#a4c2f4]General Credits:[/color]
-[url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
-[url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] who made extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
-[url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
-Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+   Thanks to [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
+   Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+   Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+   Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
 
 [color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/ImprovedEconomyForAILords]https://github.com/tadastalalas/ImprovedEconomyForAILords[/url]
 [color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]

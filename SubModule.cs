@@ -30,7 +30,7 @@ namespace ImprovedEconomyForAILords
             if (!_patched)
             {
                 // Mono (Linux/Proton) runs the static constructor of a patched type; DefaultBuildingConstructionModel's needs GameTexts, which is not ready in OnSubModuleLoad.
-                // Assembly passed explicitly: the no-argument PatchAll() may resolve the module loader's assembly in a Release build.
+                // Assembly passed explicitly: the no-argument PatchAll() takes it from the call stack.
                 _harmony.PatchAll(typeof(SubModule).Assembly);
                 _patched = true;
             }

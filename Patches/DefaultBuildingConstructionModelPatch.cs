@@ -8,6 +8,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 namespace ImprovedEconomyForAILords.Patches;
 
 // IEFAIL-FEATURE: AI-owned towns and castles build faster | gate: setting:EnableAILordsBuildingBoost | Postfix: scales vanilla's daily boost amount
+// TODO-IEFAIL: replace with a BuildingConstructionModel wrapper. The game asks Campaign.Current.Models for this value everywhere since 1.5.7.
 [HarmonyPatch(typeof(DefaultBuildingConstructionModel), "GetBoostAmount")]
 internal class DefaultBuildingConstructionModelPatch
 {
