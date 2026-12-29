@@ -29,7 +29,7 @@ namespace ImprovedEconomyForAILords
             base.OnGameStart(game, gameStarterObject);
             if (!_patched)
             {
-                // Mono (Linux/Proton) runs the static constructor of a patched type; DefaultBuildingConstructionModel's needs GameTexts, which is not ready in OnSubModuleLoad.
+                // Mono (Linux/Proton) runs the static constructor of a patched type; one that needs GameTexts would fail in OnSubModuleLoad, where the texts are not ready.
                 // Assembly passed explicitly: the no-argument PatchAll() takes it from the call stack.
                 _harmony.PatchAll(typeof(SubModule).Assembly);
                 _patched = true;
@@ -42,6 +42,9 @@ namespace ImprovedEconomyForAILords
             IEFAILClanFinanceModel clanFinanceModel = new();
             campaignGameStarter.AddModel(clanFinanceModel);
             IefailLog.Debug($"IEFAILClanFinanceModel wraps {clanFinanceModel.BaseModelTypeName}");
+            IEFAILBuildingConstructionModel buildingConstructionModel = new();
+            campaignGameStarter.AddModel(buildingConstructionModel);
+            IefailLog.Debug($"IEFAILBuildingConstructionModel wraps {buildingConstructionModel.BaseModelTypeName}");
         }
 
         public override void OnGameEnd(Game game)

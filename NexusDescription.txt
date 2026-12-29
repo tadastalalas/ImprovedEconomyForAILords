@@ -26,6 +26,7 @@
 
 [color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
 [color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
+[color=#93c47d]   Better compatibility with other mods that change how towns and castles build: the stronger building investments of AI lords now work alongside them.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
 [color=#6fa8dc][size=3]Revenue from towns and castles[/size][/color]
@@ -116,8 +117,8 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
    Can be added [color=#93c47d]anytime[/color]. To remove it, just disable it: the only saved data is a small list of which AI lords already invested in which settlement.
-   Two small Harmony patches (extra village denars, stronger building investments). Everything else uses campaign events and the game's own way to add income.
-   Works together with other mods that change clan income.
+   One small Harmony patch (extra village denars). Everything else uses campaign events and the game's own way to change income and building speed.
+   Works together with other mods that change clan income or how towns and castles build.
    If something seems incompatible, turn that feature off in the settings.
    Mods that make lords spend more denars than usual (the ones I know):
    With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/688]Improved Garrisons[/url] - if you set 'NPC Settings' to fill garrisons to the maximum and turn on world recruitment and garrison training, wages and costs are very high (unless you tweak the 'Cheats' tab).

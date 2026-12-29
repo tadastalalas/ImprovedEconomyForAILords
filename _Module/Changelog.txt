@@ -1,6 +1,7 @@
 IEFAIL v1.5.7.2 :
 
 - This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
+- Better compatibility with other mods that change how towns and castles build: the stronger building investments of AI lords now work alongside them.
 
 IEFAIL v1.5.7.1 :
 
