@@ -11,7 +11,7 @@ The mod saves only a small list of which lord already invested in which settleme
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/8698).
 
 ## Building
 
